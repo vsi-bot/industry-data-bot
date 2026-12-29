@@ -137,7 +137,7 @@
   "jumlah_emiten": 11,
   "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "Situs minerba.esdm.go.id sedang perbaikan (dicek 29 Des 2026); dicoba lagi nanti"
+  "catatan": "Situs minerba.esdm.go.id sedang perbaikan (dicek 29 Des 2026); Kepmen harga acuan baru tercatat di tab Regulasi (otomatis)"
  },
  {
   "indikator": "Indeks Penjualan Riil (ritel)",
@@ -197,7 +197,7 @@
   "jumlah_emiten": 9,
   "status": "Log regulasi",
   "kode": "",
-  "catatan": ""
+  "catatan": "Dicatat otomatis dari JDIH Kemenkeu/ESDM/Kemnaker/Kemenkes/BPDPKS ke tab Regulasi (otomatis); catatan manual di Log Regulasi"
  },
  {
   "indikator": "Kebijakan DMO & royalti batu bara",
@@ -207,7 +207,7 @@
   "jumlah_emiten": 8,
   "status": "Log regulasi",
   "kode": "",
-  "catatan": ""
+  "catatan": "Dicatat otomatis dari JDIH Kemenkeu/ESDM/Kemnaker/Kemenkes/BPDPKS ke tab Regulasi (otomatis); catatan manual di Log Regulasi"
  },
  {
   "indikator": "Izin ekspor & kuota mineral (RKAB)",
@@ -217,7 +217,7 @@
   "jumlah_emiten": 8,
   "status": "Log regulasi",
   "kode": "",
-  "catatan": ""
+  "catatan": "Dicatat otomatis dari JDIH Kemenkeu/ESDM/Kemnaker/Kemenkes/BPDPKS ke tab Regulasi (otomatis); catatan manual di Log Regulasi"
  },
  {
   "indikator": "Kontrak baru konstruksi swasta",
@@ -277,7 +277,7 @@
   "jumlah_emiten": 7,
   "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "Situs minerba.esdm.go.id sedang perbaikan (dicek 29 Des 2026); dicoba lagi nanti"
+  "catatan": "Situs minerba.esdm.go.id sedang perbaikan (dicek 29 Des 2026); Kepmen harga acuan baru tercatat di tab Regulasi (otomatis)"
  },
  {
   "indikator": "Kebijakan EBT & kapasitas panas bumi/air",
@@ -287,7 +287,7 @@
   "jumlah_emiten": 7,
   "status": "Log regulasi",
   "kode": "",
-  "catatan": ""
+  "catatan": "Dicatat otomatis dari JDIH Kemenkeu/ESDM/Kemnaker/Kemenkes/BPDPKS ke tab Regulasi (otomatis); catatan manual di Log Regulasi"
  },
  {
   "indikator": "Tarif & klaim JKN (INA-CBG)",
@@ -297,7 +297,7 @@
   "jumlah_emiten": 7,
   "status": "Log regulasi",
   "kode": "",
-  "catatan": ""
+  "catatan": "Dicatat otomatis dari JDIH Kemenkeu/ESDM/Kemnaker/Kemenkes/BPDPKS ke tab Regulasi (otomatis); catatan manual di Log Regulasi"
  },
  {
   "indikator": "Harga gas (HGBT, LNG JKM)",
@@ -337,7 +337,7 @@
   "jumlah_emiten": 6,
   "status": "Log regulasi",
   "kode": "",
-  "catatan": ""
+  "catatan": "Dicatat otomatis dari JDIH Kemenkeu/ESDM/Kemnaker/Kemenkes/BPDPKS ke tab Regulasi (otomatis); catatan manual di Log Regulasi"
  },
  {
   "indikator": "Mandatori biodiesel (B40/B50)",
@@ -347,7 +347,7 @@
   "jumlah_emiten": 6,
   "status": "Log regulasi",
   "kode": "",
-  "catatan": ""
+  "catatan": "Dicatat otomatis dari JDIH Kemenkeu/ESDM/Kemnaker/Kemenkes/BPDPKS ke tab Regulasi (otomatis); catatan manual di Log Regulasi"
  },
  {
   "indikator": "Penjualan listrik & tarif PPA",
@@ -365,9 +365,9 @@
   "sumber_katalog": "Kementerian ESDM",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 5,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Kepmen ICP bulanan berupa PDF hasil pindai (tanpa teks); butuh OCR"
+  "status": "Aktif",
+  "kode": "ICP",
+  "catatan": "Kepmen ICP bulanan (PDF pindaian) dibaca dengan OCR"
  },
  {
   "indikator": "Lifting minyak & gas nasional",
@@ -447,7 +447,7 @@
   "jumlah_emiten": 3,
   "status": "Log regulasi",
   "kode": "",
-  "catatan": ""
+  "catatan": "Dicatat otomatis dari JDIH Kemenkeu/ESDM/Kemnaker/Kemenkes/BPDPKS ke tab Regulasi (otomatis); catatan manual di Log Regulasi"
  },
  {
   "indikator": "Belanja hulu migas (SKK Migas)",
@@ -467,7 +467,7 @@
   "jumlah_emiten": 3,
   "status": "Log regulasi",
   "kode": "",
-  "catatan": ""
+  "catatan": "Dicatat otomatis dari JDIH Kemenkeu/ESDM/Kemnaker/Kemenkes/BPDPKS ke tab Regulasi (otomatis); catatan manual di Log Regulasi"
  },
  {
   "indikator": "Produksi rokok (pita cukai)",
@@ -737,7 +737,7 @@
   "jumlah_emiten": 1,
   "status": "Log regulasi",
   "kode": "",
-  "catatan": ""
+  "catatan": "Dicatat otomatis dari JDIH Kemenkeu/ESDM/Kemnaker/Kemenkes/BPDPKS ke tab Regulasi (otomatis); catatan manual di Log Regulasi"
  },
  {
   "indikator": "Ekspor-impor kendaraan CBU",
@@ -857,6 +857,6 @@
   "jumlah_emiten": 1,
   "status": "Log regulasi",
   "kode": "",
-  "catatan": ""
+  "catatan": "Dicatat otomatis dari JDIH Kemenkeu/ESDM/Kemnaker/Kemenkes/BPDPKS ke tab Regulasi (otomatis); catatan manual di Log Regulasi"
  }
 ]

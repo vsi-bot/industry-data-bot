@@ -9,7 +9,7 @@ Tanpa URL/TOKEN bot berjalan kering: data diambil dan diringkas di log, tidak ad
 import datetime as dt, json, os, sys, time
 import requests
 from sumber import AMBIL
-import bps, aisi
+import bps, aisi, icp, regulasi
 
 WIB = dt.timezone(dt.timedelta(hours=7))
 URL = os.getenv("INDUSTRI_SHEETS_URL", "").strip()
@@ -129,13 +129,51 @@ def main():
                     gagal[k] = f"{label}: {type(e).__name__}: {str(e)[:120]}"
             print(f"[GAGAL] {label}:", e)
 
-    # 3. Katalog dan Catatan Gagal ditulis ulang tiap run
+    # 3. ICP lewat OCR Kepmen ESDM (bulan yang sudah terbaca disimpan di state)
+    urutan.append("ICP")
+    tab_kode["ICP"] = "ICP"
+    if not HANYA:
+        try:
+            data, gal = icp.ambil(st.get("_icp", {}))
+            for per, al in gal.items():
+                print(f"[ICP] {per} gagal: {al}")
+            if data:
+                p = sorted(data)
+                print(f"[DATA] ICP via OCR Kepmen ESDM: {p[0]} s.d. {p[-1]} ({len(p)} bulan), terakhir {data[p[-1]]}")
+                rows = [[x, data[x], "Kepmen ESDM (migas.esdm.go.id), OCR", stamp] for x in p]
+                if tulis_tab("ICP", ["Periode", "ICP rata-rata (USD/barel)", "Sumber", "Diperbarui"], rows, True):
+                    st["_icp"] = data
+                    st["ICP"] = {"format": FORMAT, "tab": "ICP", "sumber": "Kepmen ESDM (OCR)", "sejak": p[0], "terakhir": p[-1], "nilai": data[p[-1]], "dicek": stamp}
+                    simpan()
+            if gal and len(gal) >= 3:
+                gagal["ICP"] = f"{len(gal)} bulan tidak terbaca OCR (contoh {sorted(gal)[-1]}: {gal[sorted(gal)[-1]]})"
+        except Exception as e:
+            gagal["ICP"] = f"{type(e).__name__}: {str(e)[:120]}"
+            print("[GAGAL] ICP:", e)
+
+    # 4. Regulasi dari JDIH: hanya peraturan yang belum pernah dicatat
+    urutan.append(regulasi.TAB)
+    galat_reg = {}
+    if not HANYA:
+        sudah = set(st.get("_regulasi", []))
+        baru, dicek, galat_reg = regulasi.ambil(sudah)
+        for k, v in galat_reg.items():
+            print(f"[GAGAL] regulasi {k}: {v}")
+        print(f"[DATA] Regulasi: {len(dicek)} peraturan dicek, {len(baru)} baru cocok dengan kategori katalog")
+        ok = True
+        if baru:
+            ok = tulis_tab(regulasi.TAB, regulasi.KOLOM, [r + [stamp] for r in baru], False)
+        if ok:
+            st["_regulasi"] = sorted(sudah | dicek)[-8000:]
+            simpan()
+
+    # 5. Katalog dan Catatan Gagal ditulis ulang tiap run
     kat, catat = [], []
     for k in katalog:
         kodes = [x for x in k["kode"].split(",") if x]
         status, catatan = k["status"], k["catatan"]
         info = [st[x] for x in kodes if x in st]
-        tabs = ", ".join(dict.fromkeys(tab_kode.get(x, x) for x in kodes))
+        tabs = ", ".join(dict.fromkeys(tab_kode.get(x, x) for x in kodes)) or (regulasi.TAB if status == "Log regulasi" else "")
         sumber_dipakai = ", ".join(sorted({i["sumber"] for i in info}))
         sejak = min((i["sejak"] for i in info), default="")
         akhir = max((i["terakhir"] for i in info), default="")
@@ -151,6 +189,8 @@ def main():
                     tabs, sumber_dipakai, sejak, akhir, catatan])
         if status in ("Tidak tersedia", "Gagal") or g or basi:
             catat.append([k["indikator"], k["jenis"], catatan, stamp])
+    for k, v in galat_reg.items():
+        catat.append([f"Pemantau regulasi: JDIH {k}", "Regulasi", f"Sumber gagal dibaca: {v}", stamp])
     post({"aksi": "ganti", "tab": "Katalog", "rows": kat})
     post({"aksi": "ganti", "tab": "Catatan Gagal", "rows": catat})
     if not HANYA:
