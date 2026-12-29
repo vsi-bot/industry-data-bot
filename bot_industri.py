@@ -8,10 +8,14 @@ Tanpa keduanya bot berjalan kering: data diambil dan diringkas di log, tidak ada
 import datetime as dt, json, os, sys, time
 import requests
 from sumber import AMBIL
+import bps
 
 WIB = dt.timezone(dt.timedelta(hours=7))
 URL = os.getenv("INDUSTRI_SHEETS_URL", "")
-TOKEN = os.getenv("INDUSTRI_SHEETS_TOKEN", "")
+TOKEN = os.getenv("INDUSTRI_SHEETS_TOKEN", "").strip().strip('"').strip("'")
+if TOKEN.upper().startswith("TOKEN:"):  # kalau yang tersalin ikut tulisan "TOKEN: " dari log Apps Script
+    TOKEN = TOKEN[6:].strip()
+URL = URL.strip()
 STATE = "data/state.json"
 ULANG_HARI = 7        # tiap run, 7 hari terakhir dikirim ulang supaya bar yang belum final ikut terkoreksi
 POTONG = 2000         # baris per kiriman ke Apps Script
@@ -32,6 +36,9 @@ def kirim(aksi, tab, rows):
                     print(f"[SHEETS] {aksi} {tab} {i + len(bag)}/{len(rows)}: {j}")
                     break
                 print(f"[SHEETS] ditolak: {j}")
+                if j.get("error") == "token":
+                    print(f"[SHEETS] TOKEN tidak cocok dengan Apps Script (panjang token di secret: {len(TOKEN)} karakter, seharusnya 32)")
+                    sys.exit(1)
                 return False
             except Exception as e:
                 print(f"[SHEETS] gagal ({coba + 1}/3): {type(e).__name__}: {str(e)[:150]}")
@@ -84,6 +91,27 @@ def main():
         else:
             gagal[kode] = "data terambil tetapi gagal ditulis ke Sheet"
 
+    # Data BPS (kuartalan/bulanan/semesteran) ke tab Industri Bulanan; jumlahnya kecil jadi dikirim utuh tiap run
+    if bps.KEY and not HANYA:
+        try:
+            for kode, (nama, satuan, d) in bps.ambil().items():
+                if not d:
+                    gagal[kode] = "BPS tidak mengembalikan data"
+                    continue
+                p = sorted(d)
+                print(f"[DATA] {kode} via BPS: {p[0]} s.d. {p[-1]} ({len(p)} periode), terakhir {d[p[-1]]}")
+                rows = [[x, kode, nama, d[x], satuan, "BPS WebAPI", stamp] for x in p]
+                if kirim("upsert", "Industri Bulanan", rows):
+                    st[kode] = {"sumber": "BPS WebAPI", "sejak": p[0], "terakhir": p[-1], "nilai": d[p[-1]], "dicek": stamp}
+                else:
+                    gagal[kode] = "data terambil tetapi gagal ditulis ke Sheet"
+            if URL:
+                json.dump(st, open(STATE, "w"), indent=1, sort_keys=True)
+        except Exception as e:
+            for kode in ("KONSUMSI_RT", "EKSPOR_BATUBARA", "TK_FORMAL", "TK_FORMAL_PERSEN"):
+                gagal[kode] = f"BPS: {type(e).__name__}: {str(e)[:120]}"
+            print("[GAGAL] BPS:", gagal["KONSUMSI_RT"])
+
     # Katalog dan Catatan Gagal ditulis ulang tiap run
     kat, catat = [], []
     for k in katalog:
@@ -96,7 +124,7 @@ def main():
         g = [x for x in kodes if x in gagal]
         if status == "Aktif" and g and len(g) == len(kodes) and not info:
             status = "Gagal"
-        basi = status == "Aktif" and akhir and akhir < (now.date() - dt.timedelta(days=14)).isoformat()
+        basi = status == "Aktif" and k["frekuensi"] == "Harian" and akhir and akhir < (now.date() - dt.timedelta(days=14)).isoformat()
         if basi:
             catatan = (catatan + " | " if catatan else "") + f"Data terakhir {akhir}, sumber tidak memperbarui lebih dari 14 hari"
         if g:

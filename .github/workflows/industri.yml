@@ -35,6 +35,7 @@ jobs:
           INDUSTRI_SHEETS_URL: ${{ secrets.INDUSTRI_SHEETS_URL }}
           INDUSTRI_SHEETS_TOKEN: ${{ secrets.INDUSTRI_SHEETS_TOKEN }}
           HANYA: ${{ github.event.inputs.hanya }}
+          BPS_API_KEY: ${{ secrets.BPS_API_KEY }}
         run: python bot_industri.py
       - name: Simpan state
         if: always()

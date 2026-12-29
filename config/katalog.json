@@ -45,9 +45,9 @@
   "sumber_katalog": "BPS",
   "frekuensi": "Kuartalan",
   "jumlah_emiten": 28,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Butuh API key BPS (gratis, belum diisi)"
+  "status": "Aktif",
+  "kode": "KONSUMSI_RT",
+  "catatan": "BPS WebAPI, pertumbuhan yoy per kuartal"
  },
  {
   "indikator": "Indeks Keyakinan Konsumen",
@@ -675,9 +675,9 @@
   "sumber_katalog": "BPS",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 1,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Butuh API key BPS (gratis, belum diisi)"
+  "status": "Aktif",
+  "kode": "EKSPOR_BATUBARA",
+  "catatan": "BPS WebAPI, berat bersih bulanan (tersedia sejak 2022)"
  },
  {
   "indikator": "Pengadaan alkes pemerintah (e-katalog)",
@@ -725,9 +725,9 @@
   "sumber_katalog": "BPS (Sakernas)",
   "frekuensi": "Semesteran",
   "jumlah_emiten": 1,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Butuh API key BPS (gratis, belum diisi)"
+  "status": "Aktif",
+  "kode": "TK_FORMAL,TK_FORMAL_PERSEN",
+  "catatan": "BPS WebAPI (Sakernas Feb & Agu): buruh/karyawan + berusaha dibantu buruh tetap"
  },
  {
   "indikator": "Upah minimum (UMP/UMK)",
