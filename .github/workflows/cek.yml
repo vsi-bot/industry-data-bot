@@ -1,0 +1,12 @@
+name: cek BPS (sementara)
+on: workflow_dispatch
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests && python cek_bps.py
+        env:
+          BPS_API_KEY: ${{ secrets.BPS_API_KEY }}
+          INDUSTRI_SHEETS_URL: ${{ secrets.INDUSTRI_SHEETS_URL }}
+          INDUSTRI_SHEETS_TOKEN: ${{ secrets.INDUSTRI_SHEETS_TOKEN }}
