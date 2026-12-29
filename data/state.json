@@ -1,9 +1,114 @@
 {
+ "ALUMINIUM": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 2657.0,
+  "sejak": "2008-01-02",
+  "sumber": "westmetall LME_Al_cash",
+  "terakhir": "2026-12-24"
+ },
+ "BRENT": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 88.33,
+  "sejak": "2007-07-30",
+  "sumber": "yahoo BZ=F",
+  "terakhir": "2026-12-29"
+ },
+ "BUNGKIL": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 337.6,
+  "sejak": "2000-05-15",
+  "sumber": "yahoo ZM=F",
+  "terakhir": "2026-12-29"
+ },
+ "CPO": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 4748.0,
+  "sejak": "2006-08-09",
+  "sumber": "tv MYX:FCPO1!",
+  "terakhir": "2026-12-28"
+ },
+ "EMAS": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 3626.8,
+  "sejak": "2000-08-30",
+  "sumber": "yahoo GC=F",
+  "terakhir": "2026-12-29"
+ },
+ "GANDUM": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 542.75,
+  "sejak": "2000-07-17",
+  "sumber": "yahoo ZW=F",
+  "terakhir": "2026-12-29"
+ },
+ "HRC": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 1487.0,
+  "sejak": "2008-10-20",
+  "sumber": "yahoo HRC=F",
+  "terakhir": "2026-12-29"
+ },
+ "JKM": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 20.665,
+  "sejak": "2014-07-28",
+  "sumber": "tv NYMEX:JKM1!",
+  "terakhir": "2026-12-27"
+ },
+ "KAKAO": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 5637.0,
+  "sejak": "2007-02-14",
+  "sumber": "tv ICEUS:CC1!",
+  "terakhir": "2026-12-28"
+ },
  "KOKAS": {
-  "dicek": "2026-12-29 15:04 WIB",
+  "dicek": "2026-12-29 15:05 WIB",
   "nilai": 255.0,
   "sejak": "2015-02-12",
   "sumber": "tv SGX:ACF1!",
   "terakhir": "2026-12-25"
+ },
+ "KOPI": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 287.8,
+  "sejak": "2000-01-03",
+  "sumber": "yahoo KC=F",
+  "terakhir": "2026-12-28"
+ },
+ "NEWC": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 154.1,
+  "sejak": "2008-12-05",
+  "sumber": "tv ICEEUR:NCF1!",
+  "terakhir": "2026-12-27"
+ },
+ "NIKEL": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 14805.0,
+  "sejak": "2008-01-02",
+  "sumber": "westmetall LME_Ni_cash",
+  "terakhir": "2026-12-24"
+ },
+ "SBN10": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 8.13,
+  "sejak": "2006-09-19",
+  "sumber": "tv TVC:ID10Y",
+  "terakhir": "2026-12-28"
+ },
+ "TEMBAGA": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 11946.0,
+  "sejak": "2008-01-02",
+  "sumber": "westmetall LME_Cu_cash",
+  "terakhir": "2026-12-24"
+ },
+ "TIMAH": {
+  "dicek": "2026-12-29 15:05 WIB",
+  "nilai": 41505.0,
+  "sejak": "2008-01-02",
+  "sumber": "westmetall LME_Sn_cash",
+  "terakhir": "2026-12-24"
  }
 }
