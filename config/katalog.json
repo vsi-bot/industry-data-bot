@@ -95,9 +95,9 @@
   "sumber_katalog": "OJK (SPI)",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 13,
-  "status": "Tahap 2",
+  "status": "Database ekonomi",
   "kode": "",
-  "catatan": "OJK bisa diakses; pengambil Excel SPI sedang dibangun"
+  "catatan": "Loan Growth YoY tercatat di database ekonomi (TradingView); halaman SPI OJK berhenti diperbarui sejak Juni 2025"
  },
  {
   "indikator": "Pertumbuhan DPK perbankan",
@@ -105,9 +105,9 @@
   "sumber_katalog": "OJK (SPI)",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 13,
-  "status": "Tahap 2",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "OJK bisa diakses; pengambil Excel SPI sedang dibangun"
+  "catatan": "Halaman SPI OJK berhenti diperbarui sejak Juni 2025; situs BI menolak server GitHub"
  },
  {
   "indikator": "NPL industri perbankan",
@@ -115,9 +115,9 @@
   "sumber_katalog": "OJK (SPI)",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 13,
-  "status": "Tahap 2",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "OJK bisa diakses; pengambil Excel SPI sedang dibangun"
+  "catatan": "Halaman SPI OJK berhenti diperbarui sejak Juni 2025"
  },
  {
   "indikator": "Produksi batu bara nasional",
@@ -125,9 +125,9 @@
   "sumber_katalog": "Kementerian ESDM (MODI)",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 13,
-  "status": "Tahap 2",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "MODI ESDM bisa diakses"
+  "catatan": "MODI ESDM dipindah ke MinerbaOne yang butuh login"
  },
  {
   "indikator": "Harga Batubara Acuan (HBA)",
@@ -135,9 +135,9 @@
   "sumber_katalog": "Kementerian ESDM",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 11,
-  "status": "Tahap 2",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "Halaman harga acuan ESDM bisa diakses"
+  "catatan": "Situs minerba.esdm.go.id sedang perbaikan (dicek 29 Des 2026); dicoba lagi nanti"
  },
  {
   "indikator": "Indeks Penjualan Riil (ritel)",
@@ -155,9 +155,9 @@
   "sumber_katalog": "OJK / BI",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 10,
-  "status": "Tahap 2",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "KPR dari SPI OJK; suku bunga KPR BI tidak terjangkau"
+  "catatan": "Halaman SPI OJK berhenti diperbarui sejak Juni 2025; suku bunga KPR di situs BI tidak terjangkau"
  },
  {
   "indikator": "Harga emas",
@@ -245,9 +245,9 @@
   "sumber_katalog": "AISI",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 7,
-  "status": "Tahap 2",
-  "kode": "",
-  "catatan": "Situs AISI bisa diakses"
+  "status": "Aktif",
+  "kode": "MOTOR_DOMESTIK,MOTOR_EKSPOR_CBU,MOTOR_EKSPOR_CKD",
+  "catatan": "Situs AISI, bulanan sejak 2021 (Motorbike Sales YoY juga ada di database ekonomi)"
  },
  {
   "indikator": "Penjualan mobil (wholesales)",
@@ -255,9 +255,9 @@
   "sumber_katalog": "Gaikindo",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 7,
-  "status": "Tahap 2",
+  "status": "Database ekonomi",
   "kode": "",
-  "catatan": "Situs Gaikindo bisa diakses"
+  "catatan": "Situs Gaikindo hanya infografis; Car Sales YoY Indonesia tercatat di database ekonomi (TradingView)"
  },
  {
   "indikator": "Harga NPI / nikel matte / MHP",
@@ -275,9 +275,9 @@
   "sumber_katalog": "Kementerian ESDM",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 7,
-  "status": "Tahap 2",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "Halaman harga acuan ESDM bisa diakses"
+  "catatan": "Situs minerba.esdm.go.id sedang perbaikan (dicek 29 Des 2026); dicoba lagi nanti"
  },
  {
   "indikator": "Kebijakan EBT & kapasitas panas bumi/air",
@@ -365,9 +365,9 @@
   "sumber_katalog": "Kementerian ESDM",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 5,
-  "status": "Tahap 2",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "Diumumkan ESDM bulanan"
+  "catatan": "Kepmen ICP bulanan berupa PDF hasil pindai (tanpa teks); butuh OCR"
  },
  {
   "indikator": "Lifting minyak & gas nasional",
@@ -425,9 +425,9 @@
   "sumber_katalog": "OJK",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 3,
-  "status": "Tahap 2",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "Statistik lembaga pembiayaan OJK"
+  "catatan": "OJK memindahkan publikasi statistik lembaga pembiayaan setelah Desember 2025; lokasi baru belum ditemukan"
  },
  {
   "indikator": "Harga batu bara metalurgi (kokas)",
@@ -505,9 +505,9 @@
   "sumber_katalog": "OJK / BI",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 2,
-  "status": "Tahap 2",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "Dari SPI OJK"
+  "catatan": "Halaman SPI OJK berhenti diperbarui sejak Juni 2025"
  },
  {
   "indikator": "Harga aluminium LME",
@@ -535,9 +535,9 @@
   "sumber_katalog": "Global Dairy Trade",
   "frekuensi": "Dua mingguan",
   "jumlah_emiten": 2,
-  "status": "Tahap 2",
-  "kode": "",
-  "catatan": "Situs GDT bisa diakses"
+  "status": "Aktif",
+  "kode": "SUSU",
+  "catatan": "Situs GDT memuat data lewat JavaScript; dipakai futures WMP NZX sebagai proksi"
  },
  {
   "indikator": "Harga gandum",
@@ -645,9 +645,9 @@
   "sumber_katalog": "OJK (SPS)",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 1,
-  "status": "Tahap 2",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "Statistik perbankan syariah OJK"
+  "catatan": "Halaman SPS OJK tidak memuat tautan data"
  },
  {
   "indikator": "Premi asuransi umum industri",
@@ -655,9 +655,9 @@
   "sumber_katalog": "OJK / AAUI",
   "frekuensi": "Kuartalan",
   "jumlah_emiten": 1,
-  "status": "Tahap 2",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "Statistik asuransi OJK"
+  "catatan": "Statistik asuransi OJK berhenti diperbarui sejak Juli 2025"
  },
  {
   "indikator": "Yield SBN 10 tahun",
@@ -745,9 +745,9 @@
   "sumber_katalog": "Gaikindo / BPS",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 1,
-  "status": "Tahap 2",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "Dari data Gaikindo"
+  "catatan": "Situs Gaikindo hanya menampilkan infografis, tanpa tabel data"
  },
  {
   "indikator": "Penjualan alat berat",

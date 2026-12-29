@@ -9,7 +9,7 @@ Tanpa URL/TOKEN bot berjalan kering: data diambil dan diringkas di log, tidak ad
 import datetime as dt, json, os, sys, time
 import requests
 from sumber import AMBIL
-import bps
+import bps, aisi
 
 WIB = dt.timezone(dt.timedelta(hours=7))
 URL = os.getenv("INDUSTRI_SHEETS_URL", "").strip()
@@ -95,38 +95,39 @@ def main():
         else:
             gagal[kode] = "data terambil tetapi gagal ditulis ke Sheet"
 
-    # 2. BPS (kecil, dikirim utuh tiap run)
-    for tab, isi in bps.TAB:
+    # 2. Data bulanan/kuartalan (BPS, AISI): kecil, dikirim utuh tiap run
+    for mod, label in ((bps, "BPS WebAPI"), (aisi, "AISI")):
+      for tab, isi in mod.TAB:
         urutan.append(tab)
         for kode, _ in isi:
             tab_kode[kode] = tab
-    if bps.KEY and not HANYA:
+      if mod.KEY and not HANYA:
         try:
-            hasil = bps.ambil()
-            for tab, isi in bps.TAB:
+            hasil = mod.ambil()
+            for tab, isi in mod.TAB:
                 kodes = [k for k, _ in isi]
                 periode = sorted(set().union(*[hasil[k][2] for k in kodes]))
                 if not periode:
                     for k in kodes:
-                        gagal[k] = "BPS tidak mengembalikan data"
+                        gagal[k] = f"{label} tidak mengembalikan data"
                     continue
-                rows = [[p] + [hasil[k][2].get(p, "") for k in kodes] + ["BPS WebAPI", stamp] for p in periode]
-                print(f"[DATA] {tab} via BPS: {periode[0]} s.d. {periode[-1]} ({len(periode)} periode)")
+                rows = [[p] + [hasil[k][2].get(p, "") for k in kodes] + [label, stamp] for p in periode]
+                print(f"[DATA] {tab} via {label}: {periode[0]} s.d. {periode[-1]} ({len(periode)} periode)")
                 if tulis_tab(tab, ["Periode"] + [j for _, j in isi] + ["Sumber", "Diperbarui"], rows, True):
                     for k in kodes:
                         d = hasil[k][2]
                         p = sorted(d)
                         if p:
-                            st[k] = {"format": FORMAT, "tab": tab, "sumber": "BPS WebAPI", "sejak": p[0], "terakhir": p[-1], "nilai": d[p[-1]], "dicek": stamp}
+                            st[k] = {"format": FORMAT, "tab": tab, "sumber": label, "sejak": p[0], "terakhir": p[-1], "nilai": d[p[-1]], "dicek": stamp}
                     simpan()
                 else:
                     for k in kodes:
                         gagal[k] = "data terambil tetapi gagal ditulis ke Sheet"
         except Exception as e:
-            for tab, isi in bps.TAB:
+            for tab, isi in mod.TAB:
                 for k, _ in isi:
-                    gagal[k] = f"BPS: {type(e).__name__}: {str(e)[:120]}"
-            print("[GAGAL] BPS:", e)
+                    gagal[k] = f"{label}: {type(e).__name__}: {str(e)[:120]}"
+            print(f"[GAGAL] {label}:", e)
 
     # 3. Katalog dan Catatan Gagal ditulis ulang tiap run
     kat, catat = [], []

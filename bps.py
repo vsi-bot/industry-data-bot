@@ -6,7 +6,7 @@ TAB = [
     ("Ekspor batu bara", [("EKSPOR_BATUBARA", "Berat bersih ekspor batu bara (ribu ton)")]),
     ("Pekerja formal", [("TK_FORMAL", "Pekerja formal (orang)"), ("TK_FORMAL_PERSEN", "Porsi dari penduduk bekerja (%)")]),
 ]
-import os, requests
+import os, time, requests
 
 B = "https://webapi.bps.go.id/v1/api"
 KEY = os.getenv("BPS_API_KEY", "")
@@ -37,10 +37,16 @@ def _data(var):
         raise RuntimeError(f"var {var}: daftar tahun kosong")
     ids, dc, tahun = sorted(th), {}, {}
     for t in ids:  # satu tahun per permintaan; gabungan tahun sering ditolak BPS (HTTP 400)
-        try:
-            j = _get(f"list/model/data/lang/ind/domain/0000/var/{var}/th/{t}")
-        except requests.HTTPError as e:
-            print(f"[BPS] var {var} th {t} ({th[t]}) dilewati: {e}")
+        j = None
+        for coba in range(4):  # BPS kadang menolak sesaat (HTTP 400/5xx); diulang supaya riwayat tidak bolong
+            try:
+                j = _get(f"list/model/data/lang/ind/domain/0000/var/{var}/th/{t}")
+                break
+            except requests.RequestException as e:
+                err = e
+                time.sleep(3 * (coba + 1))
+        if j is None:
+            print(f"[BPS] var {var} th {t} ({th[t]}) dilewati: {err}")
             continue
         if j.get("data-availability") == "available":
             dc.update(j.get("datacontent") or {})

@@ -203,5 +203,16 @@
    ]
   ],
   "tab": "Yield SBN 10Y"
+ },
+ "SUSU": {
+  "nama": "Susu bubuk WMP NZX (futures, proksi GDT)",
+  "satuan": "USD/ton",
+  "sumber": [
+   [
+    "tv",
+    "NZX:WMP1!"
+   ]
+  ],
+  "tab": "Susu bubuk WMP"
  }
 }
