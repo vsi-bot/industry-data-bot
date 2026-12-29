@@ -7,7 +7,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 
 def yahoo(simbol):
     r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{simbol}",
-                     params={"range": "max", "interval": "1d"}, headers=UA, timeout=40)
+                     params={"period1": 0, "period2": int(time.time()), "interval": "1d"}, headers=UA, timeout=40)
     r.raise_for_status()
     res = r.json()["chart"]["result"][0]
     off = res["meta"].get("gmtoffset", 0)
@@ -20,12 +20,21 @@ def yahoo(simbol):
     return out
 
 
-def westmetall(field):
-    r = requests.get("https://www.westmetall.com/en/markdaten.php",
-                     params={"action": "table", "field": field}, headers=UA, timeout=40)
-    r.raise_for_status()
+def westmetall(field, dari=2008):
+    """LME cash settlement harian; westmetall menampilkan satu tabel per tahun (sejak 2008)."""
     out = {}
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", r.text, re.S):
+    for th in range(dt.date.today().year, dari - 1, -1):
+        r = requests.get("https://www.westmetall.com/en/markdaten.php",
+                         params={"action": "table", "field": field, "year": th}, headers=UA, timeout=40)
+        r.raise_for_status()
+        out.update(_westmetall_tabel(r.text))
+        time.sleep(0.4)
+    return out
+
+
+def _westmetall_tabel(html):
+    out = {}
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S):
         sel = [re.sub(r"<[^>]+>", "", s).strip() for s in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
         if len(sel) < 2:
             continue

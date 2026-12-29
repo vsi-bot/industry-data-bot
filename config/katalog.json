@@ -437,7 +437,7 @@
   "jumlah_emiten": 3,
   "status": "Aktif",
   "kode": "KOKAS",
-  "catatan": "Dicoba dari futures; bila kosong dicatat gagal"
+  "catatan": "Platts berbayar; dipakai futures kokas Australia di SGX"
  },
  {
   "indikator": "Kuota produksi batu bara (RKAB)",
@@ -625,9 +625,9 @@
   "sumber_katalog": "FOEX / pasar",
   "frekuensi": "Mingguan",
   "jumlah_emiten": 2,
-  "status": "Aktif",
-  "kode": "PULP",
-  "catatan": "FOEX berbayar; proksi futures pulp SHFE bila tersedia"
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "FOEX berbayar; futures pulp SHFE tidak bisa diakses tanpa langganan"
  },
  {
   "indikator": "Penjualan semen domestik",
@@ -835,9 +835,9 @@
   "sumber_katalog": "Pasar",
   "frekuensi": "Mingguan",
   "jumlah_emiten": 1,
-  "status": "Aktif",
-  "kode": "ETANOL",
-  "catatan": "Dicoba dari futures etanol Chicago; bila kosong dicatat gagal"
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Tidak ada sumber gratis (futures etanol Chicago kosong/tidak tersedia)"
  },
  {
   "indikator": "Harga molase (tetes tebu)",
