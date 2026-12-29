@@ -10,13 +10,13 @@ def yahoo(simbol):
                      params={"period1": 0, "period2": int(time.time()), "interval": "1d"}, headers=UA, timeout=40)
     r.raise_for_status()
     res = r.json()["chart"]["result"][0]
-    off = res["meta"].get("gmtoffset", 0)
     ts = res.get("timestamp") or []
     cl = (res.get("indicators", {}).get("quote") or [{}])[0].get("close") or []
     out = {}
     for t, c in zip(ts, cl):
-        if c is not None:
-            out[dt.datetime.utcfromtimestamp(t + off).strftime("%Y-%m-%d")] = round(float(c), 4)
+        d = dt.datetime.utcfromtimestamp(t)
+        if c is not None and d.weekday() < 5:  # bar akhir pekan dari Yahoo bukan hari bursa
+            out[d.strftime("%Y-%m-%d")] = round(float(c), 4)
     return out
 
 

@@ -96,11 +96,14 @@ def main():
         g = [x for x in kodes if x in gagal]
         if status == "Aktif" and g and len(g) == len(kodes) and not info:
             status = "Gagal"
+        basi = status == "Aktif" and akhir and akhir < (now.date() - dt.timedelta(days=14)).isoformat()
+        if basi:
+            catatan = (catatan + " | " if catatan else "") + f"Data terakhir {akhir}, sumber tidak memperbarui lebih dari 14 hari"
         if g:
             catatan = (catatan + " | " if catatan else "") + "Run terakhir gagal: " + "; ".join(f"{x} ({gagal[x]})" for x in g)
         kat.append([k["indikator"], k["jenis"], k["sumber_katalog"], k["frekuensi"], k["jumlah_emiten"], status,
                     k["kode"], sumber_dipakai, sejak, akhir, catatan])
-        if status in ("Tidak tersedia", "Gagal") or g:
+        if status in ("Tidak tersedia", "Gagal") or g or basi:
             catat.append([k["indikator"], k["jenis"], catatan, stamp])
     kirim("ganti", "Katalog", kat)
     kirim("ganti", "Catatan Gagal", catat)

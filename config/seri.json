@@ -5,12 +5,12 @@
   "satuan": "USD/ton",
   "sumber": [
    [
-    "yahoo",
-    "MTF=F"
-   ],
-   [
     "tv",
     "ICEEUR:NCF1!"
+   ],
+   [
+    "yahoo",
+    "MTF=F"
    ]
   ]
  },
