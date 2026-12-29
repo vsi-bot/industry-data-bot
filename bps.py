@@ -28,10 +28,19 @@ def _data(var):
     th = _tahun(var)
     if not th:
         raise RuntimeError(f"var {var}: daftar tahun kosong")
-    j = _get(f"list/model/data/lang/ind/domain/0000/var/{var}/th/{min(th)}:{max(th)}")
-    if j.get("data-availability") != "available":
-        raise RuntimeError(f"var {var}: {j.get('data-availability')}")
-    return j.get("datacontent") or {}, {int(x["val"]): x["label"] for x in j.get("tahun", [])}
+    ids, dc, tahun = sorted(th), {}, {}
+    for i in range(0, len(ids), 4):  # BPS menolak permintaan rentang tahun yang terlalu lebar
+        try:
+            j = _get(f"list/model/data/lang/ind/domain/0000/var/{var}/th/{';'.join(map(str, ids[i:i + 4]))}")
+        except requests.HTTPError as e:
+            print(f"[BPS] var {var} th {ids[i:i + 4]} dilewati: {e}")
+            continue
+        if j.get("data-availability") == "available":
+            dc.update(j.get("datacontent") or {})
+            tahun.update({int(x["val"]): x["label"] for x in j.get("tahun", [])})
+    if not dc:
+        raise RuntimeError(f"var {var}: data kosong")
+    return dc, tahun
 
 
 def ambil():
