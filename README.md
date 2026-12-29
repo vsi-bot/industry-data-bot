@@ -6,8 +6,7 @@ Katalog indikator di Sheet pohon logika emiten VSI. Hanya sumber gratis yang dip
 ## Tab di Sheet
 | Tab | Isi | Diisi oleh |
 |---|---|---|
-| Komoditas Harian | Satu baris per tanggal per indikator, riwayat sejauh sumber tersedia | Bot |
-| Industri Bulanan | Data bulanan Indonesia (OJK, ESDM, Gaikindo, AISI, GDT) — tahap 2 | Bot |
+| Satu tab per indikator (Emas, CPO, Nikel LME, Ekspor batu bara, dst.) | Tanggal/periode, nilai, sumber; riwayat sejauh sumber tersedia | Bot |
 | Katalog | 86 indikator katalog, status, sumber yang dipakai, data sejak & terakhir | Bot (ditulis ulang tiap run) |
 | Catatan Gagal | Indikator yang tidak bisa diambil beserta alasannya | Bot (ditulis ulang tiap run) |
 | Log Regulasi | Catatan regulasi yang terbit | Manual (bot tidak pernah menimpa) |
@@ -26,6 +25,7 @@ Run pertama mengisi seluruh riwayat; run berikutnya hanya tanggal baru plus 7 ha
 2. Jalankan `siapkan()` sekali, salin TOKEN dari Log.
 3. Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone. Salin URL-nya.
 4. Di repo: Settings > Secrets and variables > Actions > New repository secret:
-   `INDUSTRI_SHEETS_URL` dan `INDUSTRI_SHEETS_TOKEN`. Jangan pakai Variables (repo publik, nilainya tampil di log).
+   `INDUSTRI_SHEETS_URL`, `INDUSTRI_SHEETS_TOKEN`, dan `BPS_API_KEY`. Jangan pakai Variables (repo publik, nilainya tampil di log).
+5. Saat kode Apps Script diperbarui: Deploy > Manage deployments > ikon pensil > Version: New version > Deploy (URL tetap sama).
 
 Seri dan sumbernya diatur di `config/seri.json`; katalog di `config/katalog.json`.

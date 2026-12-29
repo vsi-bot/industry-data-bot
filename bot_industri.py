@@ -1,9 +1,10 @@
-"""industry-data-bot: isi Google Sheet "Database Industri" dari sumber gratis.
+"""industry-data-bot: isi Google Sheet "Database Industri" dari sumber gratis, satu tab per indikator.
 
 Secrets (Settings > Secrets and variables > Actions):
   INDUSTRI_SHEETS_URL    URL Web app Apps Script (apps_script/DatabaseIndustri.gs)
   INDUSTRI_SHEETS_TOKEN  TOKEN dari siapkan() di Apps Script
-Tanpa keduanya bot berjalan kering: data diambil dan diringkas di log, tidak ada yang dikirim.
+  BPS_API_KEY            key WebAPI BPS (opsional)
+Tanpa URL/TOKEN bot berjalan kering: data diambil dan diringkas di log, tidak ada yang dikirim.
 """
 import datetime as dt, json, os, sys, time
 import requests
@@ -11,43 +12,42 @@ from sumber import AMBIL
 import bps
 
 WIB = dt.timezone(dt.timedelta(hours=7))
-URL = os.getenv("INDUSTRI_SHEETS_URL", "")
+URL = os.getenv("INDUSTRI_SHEETS_URL", "").strip()
 TOKEN = os.getenv("INDUSTRI_SHEETS_TOKEN", "").strip().strip('"').strip("'")
 if TOKEN.upper().startswith("TOKEN:"):  # kalau yang tersalin ikut tulisan "TOKEN: " dari log Apps Script
     TOKEN = TOKEN[6:].strip()
-URL = URL.strip()
 STATE = "data/state.json"
 ULANG_HARI = 7        # tiap run, 7 hari terakhir dikirim ulang supaya bar yang belum final ikut terkoreksi
-POTONG = 2000         # baris per kiriman ke Apps Script
 HANYA = [k for k in os.getenv("HANYA", "").split(",") if k]
+FORMAT = 2            # 2 = satu tab per indikator; state lama (format 1) memicu tulis ulang penuh
 
 
-def kirim(aksi, tab, rows):
+def post(payload):
     if not URL:
-        print(f"[KERING] {aksi} {tab}: {len(rows)} baris" + (f", contoh {rows[0]}" if rows else ""))
-        return True
-    for i in range(0, max(len(rows), 1), POTONG):
-        bag = rows[i:i + POTONG]
-        for coba in range(3):
-            try:
-                r = requests.post(URL, json={"token": TOKEN, "aksi": aksi, "tab": tab, "rows": bag}, timeout=300)
-                j = r.json()
-                if j.get("ok"):
-                    print(f"[SHEETS] {aksi} {tab} {i + len(bag)}/{len(rows)}: {j}")
-                    break
-                print(f"[SHEETS] ditolak: {j}")
-                if j.get("error") == "token":
-                    print(f"[SHEETS] TOKEN tidak cocok dengan Apps Script (panjang token di secret: {len(TOKEN)} karakter, seharusnya 32)")
-                    sys.exit(1)
-                return False
-            except Exception as e:
-                print(f"[SHEETS] gagal ({coba + 1}/3): {type(e).__name__}: {str(e)[:150]}")
-                time.sleep(10 * (coba + 1))
-        else:
-            return False
-        if aksi == "ganti":
-            break
-    return True
+        rows = payload.get("rows") or []
+        print(f"[KERING] {payload['aksi']} {payload.get('tab', '')}: {len(rows)} baris" + (f", contoh {rows[0]}" if rows else ""))
+        return {"ok": True}
+    for coba in range(3):
+        try:
+            j = requests.post(URL, json=dict(payload, token=TOKEN), timeout=300).json()
+            if j.get("error") == "token":
+                print(f"[SHEETS] TOKEN tidak cocok dengan Apps Script (panjang token di secret: {len(TOKEN)} karakter, seharusnya 32)")
+                sys.exit(1)
+            if not j.get("ok"):
+                print(f"[SHEETS] ditolak: {j} (Apps Script versi lama? perbarui deployment)")
+            return j
+        except Exception as e:
+            print(f"[SHEETS] gagal ({coba + 1}/3): {type(e).__name__}: {str(e)[:150]}")
+            time.sleep(10 * (coba + 1))
+    return {"ok": False}
+
+
+def tulis_tab(tab, kolom, rows, ganti):
+    """rows: [kunci, nilai..., sumber, diperbarui] berurutan naik."""
+    j = post({"aksi": "seri", "tab": tab, "kolom": kolom, "rows": rows, "ganti": ganti})
+    if j.get("ok"):
+        print(f"[SHEETS] {tab}: {j}")
+    return bool(j.get("ok"))
 
 
 def main():
@@ -56,9 +56,16 @@ def main():
     st = json.load(open(STATE)) if os.path.exists(STATE) else {}
     now = dt.datetime.now(WIB)
     stamp = now.strftime("%Y-%m-%d %H:%M WIB")
-    gagal = {}
+    gagal, urutan, tab_kode = {}, [], {}
 
+    def simpan():
+        if URL:
+            json.dump(st, open(STATE, "w"), indent=1, sort_keys=True)
+
+    # 1. Seri harian
     for kode, s in seri.items():
+        tab_kode[kode] = s["tab"]
+        urutan.append(s["tab"])
         if HANYA and kode not in HANYA:
             continue
         data, dipakai, alasan = None, None, []
@@ -77,47 +84,57 @@ def main():
             continue
         tgl = sorted(data)
         lama = st.get(kode, {})
-        batas = ""
-        if lama.get("terakhir") and lama.get("sumber") == dipakai:
-            batas = (dt.date.fromisoformat(lama["terakhir"]) - dt.timedelta(days=ULANG_HARI)).isoformat()
-        rows = [[t, kode, s["nama"], data[t], s["satuan"], dipakai, stamp] for t in tgl if t > batas]
-        print(f"[DATA] {kode} via {dipakai}: {tgl[0]} s.d. {tgl[-1]} ({len(tgl)} titik), kirim {len(rows)}, terakhir {data[tgl[-1]]}")
-        if kirim("upsert", "Komoditas Harian", rows):
-            if not URL:  # run kering: jangan simpan state supaya run sungguhan tetap mengisi riwayat penuh
-                st[kode] = {"sumber": dipakai, "sejak": tgl[0], "terakhir": tgl[-1], "nilai": data[tgl[-1]], "dicek": stamp}
-                continue
-            st[kode] = {"sumber": dipakai, "sejak": tgl[0], "terakhir": tgl[-1], "nilai": data[tgl[-1]], "dicek": stamp}
-            json.dump(st, open(STATE, "w"), indent=1, sort_keys=True)
+        ganti = not (lama.get("format") == FORMAT and lama.get("sumber") == dipakai and lama.get("terakhir"))
+        batas = "" if ganti else (dt.date.fromisoformat(lama["terakhir"]) - dt.timedelta(days=ULANG_HARI)).isoformat()
+        rows = [[t, data[t], dipakai, stamp] for t in tgl if t > batas]
+        print(f"[DATA] {kode} via {dipakai}: {tgl[0]} s.d. {tgl[-1]} ({len(tgl)} titik), kirim {len(rows)}{' (tulis ulang)' if ganti else ''}, terakhir {data[tgl[-1]]}")
+        kolom = ["Tanggal", f"{s['nama']} ({s['satuan']})", "Sumber", "Diperbarui"]
+        if tulis_tab(s["tab"], kolom, rows, ganti):
+            st[kode] = {"format": FORMAT, "tab": s["tab"], "sumber": dipakai, "sejak": tgl[0], "terakhir": tgl[-1], "nilai": data[tgl[-1]], "dicek": stamp}
+            simpan()
         else:
             gagal[kode] = "data terambil tetapi gagal ditulis ke Sheet"
 
-    # Data BPS (kuartalan/bulanan/semesteran) ke tab Industri Bulanan; jumlahnya kecil jadi dikirim utuh tiap run
+    # 2. BPS (kecil, dikirim utuh tiap run)
+    for tab, isi in bps.TAB:
+        urutan.append(tab)
+        for kode, _ in isi:
+            tab_kode[kode] = tab
     if bps.KEY and not HANYA:
         try:
-            for kode, (nama, satuan, d) in bps.ambil().items():
-                if not d:
-                    gagal[kode] = "BPS tidak mengembalikan data"
+            hasil = bps.ambil()
+            for tab, isi in bps.TAB:
+                kodes = [k for k, _ in isi]
+                periode = sorted(set().union(*[hasil[k][2] for k in kodes]))
+                if not periode:
+                    for k in kodes:
+                        gagal[k] = "BPS tidak mengembalikan data"
                     continue
-                p = sorted(d)
-                print(f"[DATA] {kode} via BPS: {p[0]} s.d. {p[-1]} ({len(p)} periode), terakhir {d[p[-1]]}")
-                rows = [[x, kode, nama, d[x], satuan, "BPS WebAPI", stamp] for x in p]
-                if kirim("upsert", "Industri Bulanan", rows):
-                    st[kode] = {"sumber": "BPS WebAPI", "sejak": p[0], "terakhir": p[-1], "nilai": d[p[-1]], "dicek": stamp}
+                rows = [[p] + [hasil[k][2].get(p, "") for k in kodes] + ["BPS WebAPI", stamp] for p in periode]
+                print(f"[DATA] {tab} via BPS: {periode[0]} s.d. {periode[-1]} ({len(periode)} periode)")
+                if tulis_tab(tab, ["Periode"] + [j for _, j in isi] + ["Sumber", "Diperbarui"], rows, True):
+                    for k in kodes:
+                        d = hasil[k][2]
+                        p = sorted(d)
+                        if p:
+                            st[k] = {"format": FORMAT, "tab": tab, "sumber": "BPS WebAPI", "sejak": p[0], "terakhir": p[-1], "nilai": d[p[-1]], "dicek": stamp}
+                    simpan()
                 else:
-                    gagal[kode] = "data terambil tetapi gagal ditulis ke Sheet"
-            if URL:
-                json.dump(st, open(STATE, "w"), indent=1, sort_keys=True)
+                    for k in kodes:
+                        gagal[k] = "data terambil tetapi gagal ditulis ke Sheet"
         except Exception as e:
-            for kode in ("KONSUMSI_RT", "EKSPOR_BATUBARA", "TK_FORMAL", "TK_FORMAL_PERSEN"):
-                gagal[kode] = f"BPS: {type(e).__name__}: {str(e)[:120]}"
-            print("[GAGAL] BPS:", gagal["KONSUMSI_RT"])
+            for tab, isi in bps.TAB:
+                for k, _ in isi:
+                    gagal[k] = f"BPS: {type(e).__name__}: {str(e)[:120]}"
+            print("[GAGAL] BPS:", e)
 
-    # Katalog dan Catatan Gagal ditulis ulang tiap run
+    # 3. Katalog dan Catatan Gagal ditulis ulang tiap run
     kat, catat = [], []
     for k in katalog:
         kodes = [x for x in k["kode"].split(",") if x]
         status, catatan = k["status"], k["catatan"]
         info = [st[x] for x in kodes if x in st]
+        tabs = ", ".join(dict.fromkeys(tab_kode.get(x, x) for x in kodes))
         sumber_dipakai = ", ".join(sorted({i["sumber"] for i in info}))
         sejak = min((i["sejak"] for i in info), default="")
         akhir = max((i["terakhir"] for i in info), default="")
@@ -130,11 +147,13 @@ def main():
         if g:
             catatan = (catatan + " | " if catatan else "") + "Run terakhir gagal: " + "; ".join(f"{x} ({gagal[x]})" for x in g)
         kat.append([k["indikator"], k["jenis"], k["sumber_katalog"], k["frekuensi"], k["jumlah_emiten"], status,
-                    k["kode"], sumber_dipakai, sejak, akhir, catatan])
+                    tabs, sumber_dipakai, sejak, akhir, catatan])
         if status in ("Tidak tersedia", "Gagal") or g or basi:
             catat.append([k["indikator"], k["jenis"], catatan, stamp])
-    kirim("ganti", "Katalog", kat)
-    kirim("ganti", "Catatan Gagal", catat)
+    post({"aksi": "ganti", "tab": "Katalog", "rows": kat})
+    post({"aksi": "ganti", "tab": "Catatan Gagal", "rows": catat})
+    if not HANYA:
+        print("[SHEETS] rapikan:", post({"aksi": "rapikan", "urutan": urutan}))
     ringkas = {}
     for r in kat:
         ringkas[r[5]] = ringkas.get(r[5], 0) + 1

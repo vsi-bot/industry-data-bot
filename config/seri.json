@@ -12,7 +12,8 @@
     "yahoo",
     "MTF=F"
    ]
-  ]
+  ],
+  "tab": "Batu bara Newcastle"
  },
  "BRENT": {
   "nama": "Minyak Brent (futures)",
@@ -26,7 +27,8 @@
     "tv",
     "ICEEUR:BRN1!"
    ]
-  ]
+  ],
+  "tab": "Minyak Brent"
  },
  "EMAS": {
   "nama": "Emas COMEX (futures)",
@@ -40,7 +42,8 @@
     "tv",
     "COMEX:GC1!"
    ]
-  ]
+  ],
+  "tab": "Emas"
  },
  "CPO": {
   "nama": "CPO Bursa Malaysia (futures)",
@@ -50,7 +53,8 @@
     "tv",
     "MYX:FCPO1!"
    ]
-  ]
+  ],
+  "tab": "CPO"
  },
  "NIKEL": {
   "nama": "Nikel LME cash",
@@ -60,7 +64,8 @@
     "westmetall",
     "LME_Ni_cash"
    ]
-  ]
+  ],
+  "tab": "Nikel LME"
  },
  "TEMBAGA": {
   "nama": "Tembaga LME cash",
@@ -74,7 +79,8 @@
     "yahoo",
     "HG=F"
    ]
-  ]
+  ],
+  "tab": "Tembaga LME"
  },
  "ALUMINIUM": {
   "nama": "Aluminium LME cash",
@@ -88,7 +94,8 @@
     "yahoo",
     "ALI=F"
    ]
-  ]
+  ],
+  "tab": "Aluminium LME"
  },
  "TIMAH": {
   "nama": "Timah LME cash",
@@ -98,7 +105,8 @@
     "westmetall",
     "LME_Sn_cash"
    ]
-  ]
+  ],
+  "tab": "Timah LME"
  },
  "GANDUM": {
   "nama": "Gandum CBOT (futures)",
@@ -108,7 +116,8 @@
     "yahoo",
     "ZW=F"
    ]
-  ]
+  ],
+  "tab": "Gandum"
  },
  "BUNGKIL": {
   "nama": "Bungkil kedelai CBOT (futures)",
@@ -118,7 +127,8 @@
     "yahoo",
     "ZM=F"
    ]
-  ]
+  ],
+  "tab": "Bungkil kedelai"
  },
  "KOPI": {
   "nama": "Kopi arabika ICE (futures)",
@@ -128,7 +138,8 @@
     "yahoo",
     "KC=F"
    ]
-  ]
+  ],
+  "tab": "Kopi"
  },
  "KAKAO": {
   "nama": "Kakao ICE (futures)",
@@ -142,7 +153,8 @@
     "yahoo",
     "CC=F"
    ]
-  ]
+  ],
+  "tab": "Kakao"
  },
  "HRC": {
   "nama": "Baja HRC AS (futures)",
@@ -156,7 +168,8 @@
     "tv",
     "COMEX:HRC1!"
    ]
-  ]
+  ],
+  "tab": "Baja HRC"
  },
  "JKM": {
   "nama": "LNG JKM (futures)",
@@ -166,7 +179,8 @@
     "tv",
     "NYMEX:JKM1!"
    ]
-  ]
+  ],
+  "tab": "LNG JKM"
  },
  "KOKAS": {
   "nama": "Batu bara kokas Australia (futures SGX)",
@@ -176,7 +190,8 @@
     "tv",
     "SGX:ACF1!"
    ]
-  ]
+  ],
+  "tab": "Batu bara kokas"
  },
  "SBN10": {
   "nama": "Yield SBN 10 tahun",
@@ -186,6 +201,7 @@
     "tv",
     "TVC:ID10Y"
    ]
-  ]
+  ],
+  "tab": "Yield SBN 10Y"
  }
 }

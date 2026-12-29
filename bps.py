@@ -1,4 +1,11 @@
 """Data BPS lewat WebAPI (butuh secret BPS_API_KEY). Mengembalikan {kode: (nama, satuan, {periode: nilai})}."""
+
+# tab Sheet: (nama tab, [(kode, judul kolom)])
+TAB = [
+    ("Konsumsi RT (PDB)", [("KONSUMSI_RT", "Pertumbuhan konsumsi rumah tangga yoy (%)")]),
+    ("Ekspor batu bara", [("EKSPOR_BATUBARA", "Berat bersih ekspor batu bara (ribu ton)")]),
+    ("Pekerja formal", [("TK_FORMAL", "Pekerja formal (orang)"), ("TK_FORMAL_PERSEN", "Porsi dari penduduk bekerja (%)")]),
+]
 import os, requests
 
 B = "https://webapi.bps.go.id/v1/api"
