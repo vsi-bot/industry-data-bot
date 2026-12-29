@@ -1,0 +1,862 @@
+[
+ {
+  "indikator": "Kurs USD/IDR (JISDOR)",
+  "jenis": "Makro",
+  "sumber_katalog": "Bank Indonesia",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 71,
+  "status": "Database ekonomi",
+  "kode": "",
+  "catatan": "Sudah diambil market-data-collector (Bot D)"
+ },
+ {
+  "indikator": "BI-Rate",
+  "jenis": "Makro",
+  "sumber_katalog": "Bank Indonesia",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 43,
+  "status": "Database ekonomi",
+  "kode": "",
+  "catatan": "Sudah ada di database ekonomi (TradingView)"
+ },
+ {
+  "indikator": "Harga batu bara Newcastle",
+  "jenis": "Komoditas",
+  "sumber_katalog": "ICE / globalCOAL",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 33,
+  "status": "Aktif",
+  "kode": "NEWC",
+  "catatan": ""
+ },
+ {
+  "indikator": "Harga minyak Brent",
+  "jenis": "Komoditas",
+  "sumber_katalog": "ICE",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 32,
+  "status": "Aktif",
+  "kode": "BRENT",
+  "catatan": ""
+ },
+ {
+  "indikator": "Konsumsi rumah tangga (PDB)",
+  "jenis": "Makro",
+  "sumber_katalog": "BPS",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 28,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Butuh API key BPS (gratis, belum diisi)"
+ },
+ {
+  "indikator": "Indeks Keyakinan Konsumen",
+  "jenis": "Makro",
+  "sumber_katalog": "Bank Indonesia",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 26,
+  "status": "Database ekonomi",
+  "kode": "",
+  "catatan": "Masuk database ekonomi lewat kalender TradingView"
+ },
+ {
+  "indikator": "Inflasi IHK (YoY)",
+  "jenis": "Makro",
+  "sumber_katalog": "BPS",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 25,
+  "status": "Database ekonomi",
+  "kode": "",
+  "catatan": "Sudah ada di database ekonomi"
+ },
+ {
+  "indikator": "Pertumbuhan PDB riil",
+  "jenis": "Makro",
+  "sumber_katalog": "BPS",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 21,
+  "status": "Database ekonomi",
+  "kode": "",
+  "catatan": "Sudah ada di database ekonomi"
+ },
+ {
+  "indikator": "Marketing sales & Indeks Harga Properti Residensial",
+  "jenis": "Industri",
+  "sumber_katalog": "BI (SHPR) / emiten",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 19,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Situs BI menolak server GitHub; marketing sales hanya dari laporan emiten"
+ },
+ {
+  "indikator": "Pertumbuhan kredit perbankan",
+  "jenis": "Industri",
+  "sumber_katalog": "OJK (SPI)",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 13,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "OJK bisa diakses; pengambil Excel SPI sedang dibangun"
+ },
+ {
+  "indikator": "Pertumbuhan DPK perbankan",
+  "jenis": "Industri",
+  "sumber_katalog": "OJK (SPI)",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 13,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "OJK bisa diakses; pengambil Excel SPI sedang dibangun"
+ },
+ {
+  "indikator": "NPL industri perbankan",
+  "jenis": "Industri",
+  "sumber_katalog": "OJK (SPI)",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 13,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "OJK bisa diakses; pengambil Excel SPI sedang dibangun"
+ },
+ {
+  "indikator": "Produksi batu bara nasional",
+  "jenis": "Industri",
+  "sumber_katalog": "Kementerian ESDM (MODI)",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 13,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "MODI ESDM bisa diakses"
+ },
+ {
+  "indikator": "Harga Batubara Acuan (HBA)",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Kementerian ESDM",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 11,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "Halaman harga acuan ESDM bisa diakses"
+ },
+ {
+  "indikator": "Indeks Penjualan Riil (ritel)",
+  "jenis": "Makro",
+  "sumber_katalog": "Bank Indonesia",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 11,
+  "status": "Database ekonomi",
+  "kode": "",
+  "catatan": "Masuk database ekonomi lewat kalender TradingView (Retail Sales ID)"
+ },
+ {
+  "indikator": "Pertumbuhan KPR & suku bunga KPR",
+  "jenis": "Industri",
+  "sumber_katalog": "OJK / BI",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 10,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "KPR dari SPI OJK; suku bunga KPR BI tidak terjangkau"
+ },
+ {
+  "indikator": "Harga emas",
+  "jenis": "Komoditas",
+  "sumber_katalog": "LBMA",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 10,
+  "status": "Aktif",
+  "kode": "EMAS",
+  "catatan": "LBMA menolak server GitHub; dipakai COMEX gold futures"
+ },
+ {
+  "indikator": "Harga CPO",
+  "jenis": "Komoditas",
+  "sumber_katalog": "MDEX / KPBN",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 10,
+  "status": "Aktif",
+  "kode": "CPO",
+  "catatan": "KPBN tidak tersedia; dipakai futures CPO Bursa Malaysia"
+ },
+ {
+  "indikator": "Harga nikel LME",
+  "jenis": "Komoditas",
+  "sumber_katalog": "LME",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 9,
+  "status": "Aktif",
+  "kode": "NIKEL",
+  "catatan": ""
+ },
+ {
+  "indikator": "Insentif PPN DTP rumah",
+  "jenis": "Regulasi",
+  "sumber_katalog": "Kemenkeu",
+  "frekuensi": "Saat terbit",
+  "jumlah_emiten": 9,
+  "status": "Log regulasi",
+  "kode": "",
+  "catatan": ""
+ },
+ {
+  "indikator": "Kebijakan DMO & royalti batu bara",
+  "jenis": "Regulasi",
+  "sumber_katalog": "Kementerian ESDM",
+  "frekuensi": "Saat terbit",
+  "jumlah_emiten": 8,
+  "status": "Log regulasi",
+  "kode": "",
+  "catatan": ""
+ },
+ {
+  "indikator": "Izin ekspor & kuota mineral (RKAB)",
+  "jenis": "Regulasi",
+  "sumber_katalog": "Kementerian ESDM",
+  "frekuensi": "Saat terbit",
+  "jumlah_emiten": 8,
+  "status": "Log regulasi",
+  "kode": "",
+  "catatan": ""
+ },
+ {
+  "indikator": "Kontrak baru konstruksi swasta",
+  "jenis": "Industri",
+  "sumber_katalog": "Emiten / BPS",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 8,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Tidak ada data agregat gratis; hanya dari laporan emiten"
+ },
+ {
+  "indikator": "Belanja kesehatan & kunjungan pasien",
+  "jenis": "Industri",
+  "sumber_katalog": "Kemenkes / emiten",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 8,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Tidak ada data berkala gratis; hanya dari laporan emiten"
+ },
+ {
+  "indikator": "Penjualan sepeda motor",
+  "jenis": "Industri",
+  "sumber_katalog": "AISI",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 7,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "Situs AISI bisa diakses"
+ },
+ {
+  "indikator": "Penjualan mobil (wholesales)",
+  "jenis": "Industri",
+  "sumber_katalog": "Gaikindo",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 7,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "Situs Gaikindo bisa diakses"
+ },
+ {
+  "indikator": "Harga NPI / nikel matte / MHP",
+  "jenis": "Komoditas",
+  "sumber_katalog": "SMM / pasar",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 7,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Sumber berbayar (SMM)"
+ },
+ {
+  "indikator": "Harga Patokan Mineral nikel (HPM)",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Kementerian ESDM",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 7,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "Halaman harga acuan ESDM bisa diakses"
+ },
+ {
+  "indikator": "Kebijakan EBT & kapasitas panas bumi/air",
+  "jenis": "Regulasi",
+  "sumber_katalog": "Kementerian ESDM",
+  "frekuensi": "Saat terbit",
+  "jumlah_emiten": 7,
+  "status": "Log regulasi",
+  "kode": "",
+  "catatan": ""
+ },
+ {
+  "indikator": "Tarif & klaim JKN (INA-CBG)",
+  "jenis": "Regulasi",
+  "sumber_katalog": "BPJS Kesehatan / Kemenkes",
+  "frekuensi": "Saat terbit",
+  "jumlah_emiten": 7,
+  "status": "Log regulasi",
+  "kode": "",
+  "catatan": ""
+ },
+ {
+  "indikator": "Harga gas (HGBT, LNG JKM)",
+  "jenis": "Komoditas",
+  "sumber_katalog": "ESDM / Platts",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 6,
+  "status": "Aktif",
+  "kode": "JKM",
+  "catatan": "HGBT = regulasi; LNG JKM dari futures NYMEX bila tersedia"
+ },
+ {
+  "indikator": "Harga tembaga LME",
+  "jenis": "Komoditas",
+  "sumber_katalog": "LME",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 6,
+  "status": "Aktif",
+  "kode": "TEMBAGA",
+  "catatan": ""
+ },
+ {
+  "indikator": "Produksi TBS / cuaca (El Niño)",
+  "jenis": "Industri",
+  "sumber_katalog": "GAPKI / BMKG",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 6,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Data TBS GAPKI tidak terbit berkala; indeks El Niño (NOAA) bisa jadi proksi nanti"
+ },
+ {
+  "indikator": "Pungutan ekspor & bea keluar CPO",
+  "jenis": "Regulasi",
+  "sumber_katalog": "Kemenkeu / BPDPKS",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 6,
+  "status": "Log regulasi",
+  "kode": "",
+  "catatan": ""
+ },
+ {
+  "indikator": "Mandatori biodiesel (B40/B50)",
+  "jenis": "Regulasi",
+  "sumber_katalog": "Kementerian ESDM",
+  "frekuensi": "Saat terbit",
+  "jumlah_emiten": 6,
+  "status": "Log regulasi",
+  "kode": "",
+  "catatan": ""
+ },
+ {
+  "indikator": "Penjualan listrik & tarif PPA",
+  "jenis": "Industri",
+  "sumber_katalog": "PLN / ESDM",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 6,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Statistik PLN hanya tahunan (PDF)"
+ },
+ {
+  "indikator": "Harga minyak mentah Indonesia (ICP)",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Kementerian ESDM",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 5,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "Diumumkan ESDM bulanan"
+ },
+ {
+  "indikator": "Lifting minyak & gas nasional",
+  "jenis": "Industri",
+  "sumber_katalog": "SKK Migas",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 5,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Situs SKK Migas diblokir Cloudflare untuk server GitHub"
+ },
+ {
+  "indikator": "Penetrasi internet tetap (fixed broadband)",
+  "jenis": "Industri",
+  "sumber_katalog": "APJII / Komdigi",
+  "frekuensi": "Tahunan",
+  "jumlah_emiten": 5,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Survei tahunan berbentuk PDF"
+ },
+ {
+  "indikator": "Belanja infrastruktur APBN",
+  "jenis": "Makro",
+  "sumber_katalog": "Kemenkeu",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 4,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "APBN KiTa berbentuk PDF, belum ada data terstruktur"
+ },
+ {
+  "indikator": "Penjualan lahan industri & realisasi PMA",
+  "jenis": "Industri",
+  "sumber_katalog": "HKI / BKPM",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 4,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Rilis berbentuk PDF/berita, tidak terstruktur"
+ },
+ {
+  "indikator": "Pelanggan, ARPU & trafik data seluler",
+  "jenis": "Industri",
+  "sumber_katalog": "Operator / Komdigi",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 4,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Hanya dari laporan emiten"
+ },
+ {
+  "indikator": "Piutang pembiayaan multifinance",
+  "jenis": "Industri",
+  "sumber_katalog": "OJK",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 3,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "Statistik lembaga pembiayaan OJK"
+ },
+ {
+  "indikator": "Harga batu bara metalurgi (kokas)",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Platts / pasar",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 3,
+  "status": "Aktif",
+  "kode": "KOKAS",
+  "catatan": "Dicoba dari futures; bila kosong dicatat gagal"
+ },
+ {
+  "indikator": "Kuota produksi batu bara (RKAB)",
+  "jenis": "Regulasi",
+  "sumber_katalog": "Kementerian ESDM",
+  "frekuensi": "Saat terbit",
+  "jumlah_emiten": 3,
+  "status": "Log regulasi",
+  "kode": "",
+  "catatan": ""
+ },
+ {
+  "indikator": "Belanja hulu migas (SKK Migas)",
+  "jenis": "Industri",
+  "sumber_katalog": "SKK Migas",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 3,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Situs SKK Migas diblokir Cloudflare untuk server GitHub"
+ },
+ {
+  "indikator": "Tarif cukai hasil tembakau",
+  "jenis": "Regulasi",
+  "sumber_katalog": "Kemenkeu (PMK)",
+  "frekuensi": "Tahunan",
+  "jumlah_emiten": 3,
+  "status": "Log regulasi",
+  "kode": "",
+  "catatan": ""
+ },
+ {
+  "indikator": "Produksi rokok (pita cukai)",
+  "jenis": "Industri",
+  "sumber_katalog": "DJBC",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 3,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "DJBC tidak menerbitkan data berkala terstruktur"
+ },
+ {
+  "indikator": "Belanja modal operator (menara, serat optik)",
+  "jenis": "Industri",
+  "sumber_katalog": "Operator",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 3,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Hanya dari laporan emiten"
+ },
+ {
+  "indikator": "Harga nafta & selisih etilena/polimer",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Platts",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 3,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Sumber berbayar (Platts)"
+ },
+ {
+  "indikator": "Pertumbuhan kredit UMKM",
+  "jenis": "Industri",
+  "sumber_katalog": "OJK / BI",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 2,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "Dari SPI OJK"
+ },
+ {
+  "indikator": "Harga aluminium LME",
+  "jenis": "Komoditas",
+  "sumber_katalog": "LME",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 2,
+  "status": "Aktif",
+  "kode": "ALUMINIUM",
+  "catatan": ""
+ },
+ {
+  "indikator": "Harga & volume BBM non-subsidi",
+  "jenis": "Industri",
+  "sumber_katalog": "Pertamina / BPH Migas",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 2,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Volume tidak dipublikasikan berkala"
+ },
+ {
+  "indikator": "Harga susu bubuk (GDT)",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Global Dairy Trade",
+  "frekuensi": "Dua mingguan",
+  "jumlah_emiten": 2,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "Situs GDT bisa diakses"
+ },
+ {
+  "indikator": "Harga gandum",
+  "jenis": "Komoditas",
+  "sumber_katalog": "CBOT",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 2,
+  "status": "Aktif",
+  "kode": "GANDUM",
+  "catatan": ""
+ },
+ {
+  "indikator": "Harga jagung pakan domestik",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Bapanas",
+  "frekuensi": "Mingguan",
+  "jumlah_emiten": 2,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Panel harga Bapanas tidak terjangkau dari server GitHub"
+ },
+ {
+  "indikator": "Harga bungkil kedelai",
+  "jenis": "Komoditas",
+  "sumber_katalog": "CBOT",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 2,
+  "status": "Aktif",
+  "kode": "BUNGKIL",
+  "catatan": ""
+ },
+ {
+  "indikator": "Harga ayam hidup & DOC",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Bapanas / Pinsar",
+  "frekuensi": "Mingguan",
+  "jumlah_emiten": 2,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Panel harga Bapanas tidak terjangkau dari server GitHub"
+ },
+ {
+  "indikator": "Belanja iklan TV & digital",
+  "jenis": "Industri",
+  "sumber_katalog": "Nielsen",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 2,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Sumber berbayar (Nielsen)"
+ },
+ {
+  "indikator": "Harga baja (HRC)",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Pasar",
+  "frekuensi": "Mingguan",
+  "jumlah_emiten": 2,
+  "status": "Aktif",
+  "kode": "HRC",
+  "catatan": "Proksi futures HRC AS (COMEX)"
+ },
+ {
+  "indikator": "Volume lalu lintas & tarif tol",
+  "jenis": "Industri",
+  "sumber_katalog": "BPJT / emiten",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 2,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Tidak ada data berkala terstruktur"
+ },
+ {
+  "indikator": "Tarif angkut & throughput peti kemas",
+  "jenis": "Industri",
+  "sumber_katalog": "Drewry/SCFI / Pelindo",
+  "frekuensi": "Mingguan",
+  "jumlah_emiten": 2,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Drewry berbayar; SCFI akan dicoba di tahap 2"
+ },
+ {
+  "indikator": "Harga pulp (BHKP) & kertas",
+  "jenis": "Komoditas",
+  "sumber_katalog": "FOEX / pasar",
+  "frekuensi": "Mingguan",
+  "jumlah_emiten": 2,
+  "status": "Aktif",
+  "kode": "PULP",
+  "catatan": "FOEX berbayar; proksi futures pulp SHFE bila tersedia"
+ },
+ {
+  "indikator": "Penjualan semen domestik",
+  "jenis": "Industri",
+  "sumber_katalog": "Asosiasi Semen Indonesia",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 2,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "ASI hanya merilis lewat berita"
+ },
+ {
+  "indikator": "Pertumbuhan pembiayaan bank syariah",
+  "jenis": "Industri",
+  "sumber_katalog": "OJK (SPS)",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 1,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "Statistik perbankan syariah OJK"
+ },
+ {
+  "indikator": "Premi asuransi umum industri",
+  "jenis": "Industri",
+  "sumber_katalog": "OJK / AAUI",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 1,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "Statistik asuransi OJK"
+ },
+ {
+  "indikator": "Yield SBN 10 tahun",
+  "jenis": "Makro",
+  "sumber_katalog": "DJPPR / pasar",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 1,
+  "status": "Aktif",
+  "kode": "SBN10",
+  "catatan": "DJPPR tidak terjangkau; dipakai data pasar"
+ },
+ {
+  "indikator": "Volume ekspor batu bara Indonesia",
+  "jenis": "Industri",
+  "sumber_katalog": "BPS",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 1,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Butuh API key BPS (gratis, belum diisi)"
+ },
+ {
+  "indikator": "Pengadaan alkes pemerintah (e-katalog)",
+  "jenis": "Industri",
+  "sumber_katalog": "LKPP",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 1,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Tidak ada data agregat terbuka"
+ },
+ {
+  "indikator": "Harga kakao & kopi",
+  "jenis": "Komoditas",
+  "sumber_katalog": "ICE",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 1,
+  "status": "Aktif",
+  "kode": "KOPI,KAKAO",
+  "catatan": ""
+ },
+ {
+  "indikator": "Harga resin plastik (PET/PE)",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Platts / pasar",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 1,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Sumber berbayar (Platts)"
+ },
+ {
+  "indikator": "Penjualan ponsel & gawai",
+  "jenis": "Industri",
+  "sumber_katalog": "IDC",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 1,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Sumber berbayar (IDC)"
+ },
+ {
+  "indikator": "Penyerapan tenaga kerja formal",
+  "jenis": "Makro",
+  "sumber_katalog": "BPS (Sakernas)",
+  "frekuensi": "Semesteran",
+  "jumlah_emiten": 1,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Butuh API key BPS (gratis, belum diisi)"
+ },
+ {
+  "indikator": "Upah minimum (UMP/UMK)",
+  "jenis": "Regulasi",
+  "sumber_katalog": "Kemnaker",
+  "frekuensi": "Tahunan",
+  "jumlah_emiten": 1,
+  "status": "Log regulasi",
+  "kode": "",
+  "catatan": ""
+ },
+ {
+  "indikator": "Ekspor-impor kendaraan CBU",
+  "jenis": "Industri",
+  "sumber_katalog": "Gaikindo / BPS",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 1,
+  "status": "Tahap 2",
+  "kode": "",
+  "catatan": "Dari data Gaikindo"
+ },
+ {
+  "indikator": "Penjualan alat berat",
+  "jenis": "Industri",
+  "sumber_katalog": "HINABI / emiten",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 1,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "HINABI tidak publikasi terbuka; hanya dari laporan emiten"
+ },
+ {
+  "indikator": "Permintaan sarung tangan karet global",
+  "jenis": "Industri",
+  "sumber_katalog": "Pasar / emiten",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 1,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Tidak ada data agregat gratis"
+ },
+ {
+  "indikator": "Belanja TI korporasi",
+  "jenis": "Industri",
+  "sumber_katalog": "IDC / Gartner",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 1,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Sumber berbayar (IDC/Gartner)"
+ },
+ {
+  "indikator": "PMI Manufaktur Indonesia",
+  "jenis": "Makro",
+  "sumber_katalog": "S&P Global",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 1,
+  "status": "Database ekonomi",
+  "kode": "",
+  "catatan": "Masuk database ekonomi lewat kalender TradingView"
+ },
+ {
+  "indikator": "Konsumsi keramik & harga gas industri",
+  "jenis": "Industri",
+  "sumber_katalog": "Asaki / ESDM",
+  "frekuensi": "Kuartalan",
+  "jumlah_emiten": 1,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Asaki hanya merilis lewat berita"
+ },
+ {
+  "indikator": "Harga TiO2 & bahan baku cat",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Pasar",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 1,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Sumber berbayar"
+ },
+ {
+  "indikator": "Harga amonia & LPG",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Platts / pasar",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 1,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Sumber berbayar (Platts)"
+ },
+ {
+  "indikator": "Harga timah LME",
+  "jenis": "Komoditas",
+  "sumber_katalog": "LME",
+  "frekuensi": "Harian",
+  "jumlah_emiten": 1,
+  "status": "Aktif",
+  "kode": "TIMAH",
+  "catatan": ""
+ },
+ {
+  "indikator": "Harga etanol",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Pasar",
+  "frekuensi": "Mingguan",
+  "jumlah_emiten": 1,
+  "status": "Aktif",
+  "kode": "ETANOL",
+  "catatan": "Dicoba dari futures etanol Chicago; bila kosong dicatat gagal"
+ },
+ {
+  "indikator": "Harga molase (tetes tebu)",
+  "jenis": "Komoditas",
+  "sumber_katalog": "Pasar domestik",
+  "frekuensi": "Bulanan",
+  "jumlah_emiten": 1,
+  "status": "Tidak tersedia",
+  "kode": "",
+  "catatan": "Tidak ada sumber gratis"
+ },
+ {
+  "indikator": "Mandatori bioetanol (E10/E20)",
+  "jenis": "Regulasi",
+  "sumber_katalog": "Kementerian ESDM",
+  "frekuensi": "Saat terbit",
+  "jumlah_emiten": 1,
+  "status": "Log regulasi",
+  "kode": "",
+  "catatan": ""
+ }
+]

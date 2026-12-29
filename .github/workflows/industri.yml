@@ -1,0 +1,48 @@
+name: Database Industri
+
+on:
+  schedule:
+    - cron: "17 0 * * *"    # 07:17 WIB tiap hari (setelah pasar AS & Eropa tutup)
+    - cron: "17 11 * * 1-5" # 18:17 WIB hari kerja (setelah LME & Bursa Malaysia tutup)
+  workflow_dispatch:
+    inputs:
+      hanya:
+        description: "Kode seri saja, pisahkan koma (kosong = semua)"
+        required: false
+        default: ""
+
+concurrency:
+  group: database-industri
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  isi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Ambil data dan tulis ke Sheet
+        env:
+          INDUSTRI_SHEETS_URL: ${{ secrets.INDUSTRI_SHEETS_URL }}
+          INDUSTRI_SHEETS_TOKEN: ${{ secrets.INDUSTRI_SHEETS_TOKEN }}
+          HANYA: ${{ github.event.inputs.hanya }}
+        run: python bot_industri.py
+      - name: Simpan state
+        if: always()
+        run: |
+          git config user.name "industry-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/state.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "state: $(date -u +%F' '%H:%M) UTC"
+          git pull --rebase -X theirs || git rebase --abort
+          git push

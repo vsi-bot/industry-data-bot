@@ -1,0 +1,21 @@
+{
+ "_info": "Seri harian. Sumber dicoba berurutan; yang pertama berhasil dipakai. Semua sumber gratis.",
+ "NEWC":     {"nama": "Batu bara Newcastle (futures)", "satuan": "USD/ton", "sumber": [["yahoo", "MTF=F"], ["tv", "ICEEUR:NCF1!"]]},
+ "BRENT":    {"nama": "Minyak Brent (futures)", "satuan": "USD/barel", "sumber": [["yahoo", "BZ=F"], ["tv", "ICEEUR:BRN1!"]]},
+ "EMAS":     {"nama": "Emas COMEX (futures)", "satuan": "USD/troy oz", "sumber": [["yahoo", "GC=F"], ["tv", "COMEX:GC1!"]]},
+ "CPO":      {"nama": "CPO Bursa Malaysia (futures)", "satuan": "MYR/ton", "sumber": [["tv", "MYX:FCPO1!"]]},
+ "NIKEL":    {"nama": "Nikel LME cash", "satuan": "USD/ton", "sumber": [["westmetall", "LME_Ni_cash"]]},
+ "TEMBAGA":  {"nama": "Tembaga LME cash", "satuan": "USD/ton", "sumber": [["westmetall", "LME_Cu_cash"], ["yahoo", "HG=F"]]},
+ "ALUMINIUM":{"nama": "Aluminium LME cash", "satuan": "USD/ton", "sumber": [["westmetall", "LME_Al_cash"], ["yahoo", "ALI=F"]]},
+ "TIMAH":    {"nama": "Timah LME cash", "satuan": "USD/ton", "sumber": [["westmetall", "LME_Sn_cash"]]},
+ "GANDUM":   {"nama": "Gandum CBOT (futures)", "satuan": "sen USD/bushel", "sumber": [["yahoo", "ZW=F"]]},
+ "BUNGKIL":  {"nama": "Bungkil kedelai CBOT (futures)", "satuan": "USD/short ton", "sumber": [["yahoo", "ZM=F"]]},
+ "KOPI":     {"nama": "Kopi arabika ICE (futures)", "satuan": "sen USD/lb", "sumber": [["yahoo", "KC=F"]]},
+ "KAKAO":    {"nama": "Kakao ICE (futures)", "satuan": "USD/ton", "sumber": [["tv", "ICEUS:CC1!"], ["yahoo", "CC=F"]]},
+ "HRC":      {"nama": "Baja HRC AS (futures)", "satuan": "USD/short ton", "sumber": [["yahoo", "HRC=F"], ["tv", "COMEX:HRC1!"]]},
+ "JKM":      {"nama": "LNG JKM (futures)", "satuan": "USD/MMBtu", "sumber": [["tv", "NYMEX:JKM1!"]]},
+ "KOKAS":    {"nama": "Batu bara kokas Australia (futures)", "satuan": "USD/ton", "sumber": [["tv", "COMEX:ALW1!"], ["tv", "SGX:CKS1!"]]},
+ "PULP":     {"nama": "Pulp SHFE (futures)", "satuan": "CNY/ton", "sumber": [["tv", "SHFE:SP1!"]]},
+ "ETANOL":   {"nama": "Etanol Chicago (futures)", "satuan": "USD/galon", "sumber": [["tv", "CBOT:CU1!"], ["yahoo", "CU=F"]]},
+ "SBN10":    {"nama": "Yield SBN 10 tahun", "satuan": "%", "sumber": [["tv", "TVC:ID10Y"]]}
+}
