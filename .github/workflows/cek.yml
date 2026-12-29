@@ -5,4 +5,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install requests && python cek_t2.py
+      - run: pip install requests websocket-client pymupdf && python cek_t2.py
