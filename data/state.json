@@ -1,6 +1,6 @@
 {
  "ALUMINIUM": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 2657.0,
   "sejak": "2008-01-02",
@@ -9,34 +9,34 @@
   "terakhir": "2026-12-24"
  },
  "BRENT": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
-  "nilai": 88.74,
+  "nilai": 87.27,
   "sejak": "2007-07-30",
   "sumber": "yahoo BZ=F",
   "tab": "Minyak Brent",
   "terakhir": "2026-12-29"
  },
  "BUNGKIL": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
-  "nilai": 337.9,
+  "nilai": 340.6,
   "sejak": "2000-05-15",
   "sumber": "yahoo ZM=F",
   "tab": "Bungkil kedelai",
   "terakhir": "2026-12-29"
  },
  "CPO": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
-  "nilai": 4778.0,
-  "sejak": "2006-08-09",
+  "nilai": 4761.0,
+  "sejak": "2006-08-10",
   "sumber": "tv MYX:FCPO1!",
   "tab": "CPO",
-  "terakhir": "2026-12-28"
+  "terakhir": "2026-12-29"
  },
  "EKSPOR_BATUBARA": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 30446.9,
   "sejak": "2022-01",
@@ -45,34 +45,34 @@
   "terakhir": "2026-10"
  },
  "EMAS": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
-  "nilai": 3626.6001,
+  "nilai": 3559.6001,
   "sejak": "2000-08-30",
   "sumber": "yahoo GC=F",
   "tab": "Emas",
   "terakhir": "2026-12-29"
  },
  "GANDUM": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
-  "nilai": 543.0,
+  "nilai": 548.0,
   "sejak": "2000-07-17",
   "sumber": "yahoo ZW=F",
   "tab": "Gandum",
   "terakhir": "2026-12-29"
  },
  "HRC": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
-  "nilai": 1487.0,
+  "nilai": 1494.0,
   "sejak": "2008-10-20",
   "sumber": "yahoo HRC=F",
   "tab": "Baja HRC",
   "terakhir": "2026-12-29"
  },
  "ICP": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 95.11,
   "sejak": "2019-01",
@@ -81,7 +81,7 @@
   "terakhir": "2026-11"
  },
  "JKM": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 20.665,
   "sejak": "2014-07-28",
@@ -90,25 +90,25 @@
   "terakhir": "2026-12-27"
  },
  "KAKAO": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
-  "nilai": 5637.0,
-  "sejak": "2007-02-14",
+  "nilai": 5488.0,
+  "sejak": "2007-02-15",
   "sumber": "tv ICEUS:CC1!",
   "tab": "Kakao",
-  "terakhir": "2026-12-28"
+  "terakhir": "2026-12-29"
  },
  "KOKAS": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
-  "nilai": 255.0,
+  "nilai": 255.5,
   "sejak": "2015-02-12",
   "sumber": "tv SGX:ACF1!",
   "tab": "Batu bara kokas",
-  "terakhir": "2026-12-25"
+  "terakhir": "2026-12-28"
  },
  "KONSUMSI_RT": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 5.04,
   "sejak": "2010-Q1",
@@ -117,16 +117,16 @@
   "terakhir": "2026-Q3"
  },
  "KOPI": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
-  "nilai": 287.8,
+  "nilai": 282.05,
   "sejak": "2000-01-03",
   "sumber": "yahoo KC=F",
   "tab": "Kopi",
-  "terakhir": "2026-12-28"
+  "terakhir": "2026-12-29"
  },
  "MOTOR_DOMESTIK": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 596042,
   "sejak": "2021-01",
@@ -135,7 +135,7 @@
   "terakhir": "2026-11"
  },
  "MOTOR_EKSPOR_CBU": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 64323,
   "sejak": "2021-01",
@@ -144,7 +144,7 @@
   "terakhir": "2026-11"
  },
  "MOTOR_EKSPOR_CKD": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 703404,
   "sejak": "2025-01",
@@ -153,16 +153,16 @@
   "terakhir": "2026-11"
  },
  "NEWC": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
-  "nilai": 154.1,
+  "nilai": 154.0,
   "sejak": "2008-12-05",
   "sumber": "tv ICEEUR:NCF1!",
   "tab": "Batu bara Newcastle",
-  "terakhir": "2026-12-27"
+  "terakhir": "2026-12-29"
  },
  "NIKEL": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 14805.0,
   "sejak": "2008-01-02",
@@ -171,7 +171,7 @@
   "terakhir": "2026-12-24"
  },
  "SBN10": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 8.13,
   "sejak": "2006-09-19",
@@ -180,16 +180,16 @@
   "terakhir": "2026-12-28"
  },
  "SUSU": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
-  "nilai": 3785.0,
+  "nilai": 3825.0,
   "sejak": "2010-10-07",
   "sumber": "tv NZX:WMP1!",
   "tab": "Susu bubuk WMP",
-  "terakhir": "2026-12-23"
+  "terakhir": "2026-12-28"
  },
  "TEMBAGA": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 11946.0,
   "sejak": "2008-01-02",
@@ -198,7 +198,7 @@
   "terakhir": "2026-12-24"
  },
  "TIMAH": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 41505.0,
   "sejak": "2008-01-02",
@@ -207,7 +207,7 @@
   "terakhir": "2026-12-24"
  },
  "TK_FORMAL": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 61840545,
   "sejak": "2020-02",
@@ -216,7 +216,7 @@
   "terakhir": "2025-08"
  },
  "TK_FORMAL_PERSEN": {
-  "dicek": "2026-12-29 16:28 WIB",
+  "dicek": "2026-12-30 01:54 WIB",
   "format": 2,
   "nilai": 42.2,
   "sejak": "2020-02",
