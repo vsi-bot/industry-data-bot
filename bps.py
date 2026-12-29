@@ -29,11 +29,11 @@ def _data(var):
     if not th:
         raise RuntimeError(f"var {var}: daftar tahun kosong")
     ids, dc, tahun = sorted(th), {}, {}
-    for i in range(0, len(ids), 4):  # BPS menolak permintaan rentang tahun yang terlalu lebar
+    for t in ids:  # satu tahun per permintaan; gabungan tahun sering ditolak BPS (HTTP 400)
         try:
-            j = _get(f"list/model/data/lang/ind/domain/0000/var/{var}/th/{';'.join(map(str, ids[i:i + 4]))}")
+            j = _get(f"list/model/data/lang/ind/domain/0000/var/{var}/th/{t}")
         except requests.HTTPError as e:
-            print(f"[BPS] var {var} th {ids[i:i + 4]} dilewati: {e}")
+            print(f"[BPS] var {var} th {t} ({th[t]}) dilewati: {e}")
             continue
         if j.get("data-availability") == "available":
             dc.update(j.get("datacontent") or {})
