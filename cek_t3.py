@@ -1,28 +1,28 @@
-import requests, re, html, io
+import requests, re, html, json
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"}
 def bersih(x): return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))).strip()
-g = lambda u, **k: requests.get(u, headers=UA, timeout=40, **k)
-for nama, u in [("JDIH ESDM", "https://jdih.esdm.go.id/"), ("JDIH ESDM cari", "https://jdih.esdm.go.id/peraturan"),
-                ("JDIH Kemenkeu", "https://jdih.kemenkeu.go.id/"), ("JDIH Kemenkeu api", "https://jdih.kemenkeu.go.id/api/peraturan?page=1"),
-                ("Peraturan BPK", "https://peraturan.bpk.go.id/Search?keywords=batubara"), ("peraturan.go.id", "https://peraturan.go.id/"),
-                ("JDIH Kemnaker", "https://jdih.kemnaker.go.id/"), ("JDIH Kemenkes", "https://jdih.kemkes.go.id/"),
-                ("JDIH BPDPKS", "https://www.bpdp.or.id/"), ("JDIH N", "https://jdihn.go.id/"), ("ESDM berita", "https://www.esdm.go.id/id/media-center/arsip-berita"),
-                ("Minerba", "https://www.minerba.esdm.go.id/harga_acuan")]:
+g = lambda u: requests.get(u, headers=UA, timeout=40)
+def links(nama, u, pola, n=12):
     try:
         r = g(u); t = r.text
-        judul = re.findall(r"(?:Peraturan|Keputusan|PMK|Permen|Kepmen)[^<]{10,140}", t)[:4]
-        print(f"=== {nama} {r.status_code} {len(t)} {r.url[:80]} | api: {re.findall(r'[\"\x27](/?api/[^\"\x27]+)', t)[:4]}")
-        print("   ", [bersih(x)[:120] for x in judul])
-        if r.status_code == 200 and len(t) < 3000: print("   ", bersih(t)[:300])
+        print(f"=== {nama} {r.status_code} {len(t)} {r.url[:100]}")
+        k = 0
+        for h, x in re.findall(r'href="([^"]+)"[^>]*>(.*?)</a>', t, re.S):
+            x = bersih(x)
+            if re.search(pola, h + " " + x, re.I) and len(x) > 15:
+                print("   L", h[:110], "|", x[:150]); k += 1
+                if k >= n: break
+        if k == 0: print("   T", bersih(re.sub(r"<script.*?</script>|<style.*?</style>", "", t, flags=re.S))[:600])
+        return t
     except Exception as e:
-        print(f"=== {nama} ERR {type(e).__name__} {str(e)[:100]}")
-# OCR ICP
-import fitz, pytesseract
-from PIL import Image
-pdf = g("https://migas.esdm.go.id/cms/uploads/informasi-publik/DATA%20ICP/ICP%202026/Kepmen_ICP_Bulan_November_2026.pdf").content
-doc = fitz.open(stream=pdf, filetype="pdf")
-for i, p in enumerate(doc):
-    img = Image.open(io.BytesIO(p.get_pixmap(dpi=200).tobytes("png")))
-    tx = pytesseract.image_to_string(img, lang="ind+eng")
-    k = [l for l in tx.splitlines() if re.search(r"rata|ICP|SLC|Minas|US\$|USD|per barel", l, re.I)]
-    print("OCR hal", i + 1, k[:12])
+        print(f"=== {nama} ERR {e}")
+        return ""
+t = links("Kemenkeu search", "https://jdih.kemenkeu.go.id/search?bentuk=Peraturan+Menteri&order=desc", r"detail|dok|peraturan")
+print("   next data:", re.findall(r'(?:Judul|judul|title)\\?"\s*:\s*\\?"([^"\\]{20,150})', t)[:8], re.findall(r'/dok/[^"\\ ]+', t)[:8])
+links("Kemenkeu dok", "https://jdih.kemenkeu.go.id/search?keyword=cukai&order=desc", r"/dok/|detail")
+t = links("ESDM home", "https://jdih.esdm.go.id/", r"peraturan|detail|view|dokumen")
+for u in ["https://jdih.esdm.go.id/index.php/web/result", "https://jdih.esdm.go.id/dokumen", "https://jdih.esdm.go.id/index.php/web/search?keyword=batubara"]:
+    links("ESDM " + u[-30:], u, r"peraturan|detail|view|dokumen|lihat")
+links("BPDPKS", "https://www.bpdp.or.id/peraturan", r"peraturan|pungutan|tarif")
+links("Kemnaker", "https://jdih.kemnaker.go.id/peraturan", r"peraturan|detail|upah")
+links("Kemenkes", "https://jdih.kemkes.go.id/documents", r"documents/|detail|peraturan")
