@@ -1,0 +1,9 @@
+name: cek sumber (sementara)
+on: workflow_dispatch
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ind >/dev/null
+      - run: pip install -q requests pymupdf pytesseract pillow && python cek_t3.py
