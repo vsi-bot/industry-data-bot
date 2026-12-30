@@ -91,6 +91,18 @@ def yoy(d):
     return {p: round((v / d[_geser(p, -12)] - 1) * 100, 2) for p, v in d.items() if d.get(_geser(p, -12))}
 
 
+def sambung(arsip, portal):
+    """Gabungkan arsip SPI (s.d. 2022) dengan portal (2023 dst.). Cakupan portal sedikit lebih luas (DPK & kredit sekitar 1%),
+    jadi yoy s.d. 2023 dihitung dari arsip saja supaya pertumbuhannya tidak semu. Mengembalikan (level, yoy)."""
+    level = {**{p: v for p, v in arsip.items() if p < "2023-01"}, **portal}
+    for p, v in arsip.items():  # bulan yang tidak ada di portal
+        if p <= "2023-12":
+            level.setdefault(p, v)
+    t = {p: v for p, v in yoy(arsip).items() if p <= "2023-12"}
+    t.update({p: v for p, v in yoy(portal).items() if p >= "2024-01"})
+    return level, t
+
+
 def triliun(d):
     return {p: round(v / 1e12, 2) for p, v in d.items()}
 
@@ -112,26 +124,26 @@ KRE = (340, BU, "BU_KreditdanPembiayaanEntitas", "Kredit dan Pembiayaan Entitas"
 
 
 def _dpk(ar):
-    d = {**ar("DPK"), **_jumlah(_mdx(341, BU, "BU_DanaPihakKetiga", "Dana Pihak Ketiga", "[KBMI].[KBMI].MEMBERS"), lambda k: k == ("All",))}
-    d = buang_anomali(d, "DPK", "DPK")
-    return {"DPK": triliun(d), "DPK_YOY": yoy(d)}
+    d = _jumlah(_mdx(341, BU, "BU_DanaPihakKetiga", "Dana Pihak Ketiga", "[KBMI].[KBMI].MEMBERS"), lambda k: k == ("All",))
+    d, t = sambung(ar("DPK"), buang_anomali(d, "DPK", "DPK"))
+    return {"DPK": triliun(d), "DPK_YOY": t}
 
 
 def _npl(ar):
     t = _mdx(*KRE, KUAL)
-    kr = {**ar("KREDIT"), **_jumlah(t, lambda k: k == ("All",))}
-    ms = {**ar("NPL_NOM"), **_jumlah(t, lambda k: k[0].startswith(MASALAH))}
-    return {"NPL": rasio(ms, kr), "NPL_NOM": triliun(ms), "KREDIT": triliun(kr), "KREDIT_YOY": yoy(kr)}
+    kr, tumbuh = sambung(ar("KREDIT"), _jumlah(t, lambda k: k == ("All",)))
+    ms, _ = sambung(ar("NPL_NOM"), _jumlah(t, lambda k: k[0].startswith(MASALAH)))
+    return {"NPL": rasio(ms, kr), "NPL_NOM": triliun(ms), "KREDIT": triliun(kr), "KREDIT_YOY": tumbuh}
 
 
 def _kpr(ar):
     t = _mdx(*KRE, f"CROSSJOIN({SEKTOR},{KUAL})")
     kr = _jumlah(t, lambda k: k[0].startswith(RUMAH) and k[1] == "All")
     ms = _jumlah(t, lambda k: k[0].startswith(RUMAH) and k[1].startswith(MASALAH))
-    semua = {**ar("KPR"), **kr}
+    semua, tumbuh = sambung(ar("KPR"), kr)
     b = _mdx(1458, BU, "BU_SukuBunga_KreditdanPembiayaan", "Suku Bunga", f"CROSSJOIN({SEKTOR},[Mata Uang].[Mata Uang].MEMBERS)")
     bunga = _jumlah(b, lambda k: k[0].startswith("22.") and k[1].startswith("001."))
-    return {"KPR": triliun(semua), "KPR_YOY": yoy(semua), "KPR_NPL": rasio(ms, kr), "KPR_BUNGA": {p: round(v, 2) for p, v in bunga.items()}}
+    return {"KPR": triliun(semua), "KPR_YOY": tumbuh, "KPR_NPL": rasio(ms, kr), "KPR_BUNGA": {p: round(v, 2) for p, v in bunga.items()}}
 
 
 def _umkm(ar):

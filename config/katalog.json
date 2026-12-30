@@ -107,7 +107,7 @@
   "jumlah_emiten": 13,
   "status": "Aktif",
   "kode": "DPK,DPK_YOY",
-  "catatan": "Portal data.ojk.go.id, bulanan; sebelum 2023 dari arsip Statistik Perbankan Indonesia"
+  "catatan": "Portal data.ojk.go.id, bulanan; sebelum 2023 dari arsip Statistik Perbankan Indonesia. Cakupan portal sekitar 1% lebih luas dari arsip"
  },
  {
   "indikator": "NPL industri perbankan",
@@ -117,7 +117,7 @@
   "jumlah_emiten": 13,
   "status": "Aktif",
   "kode": "NPL,NPL_NOM,KREDIT,KREDIT_YOY",
-  "catatan": "Portal data.ojk.go.id, bulanan; NPL dihitung dari kredit kurang lancar, diragukan, dan macet"
+  "catatan": "Portal data.ojk.go.id, bulanan; sebelum 2023 dari arsip Statistik Perbankan Indonesia. Cakupan kredit di portal sekitar 1% lebih luas dari arsip"
  },
  {
   "indikator": "Produksi batu bara nasional",
@@ -157,7 +157,7 @@
   "jumlah_emiten": 10,
   "status": "Aktif",
   "kode": "KPR,KPR_YOY,KPR_NPL,KPR_BUNGA",
-  "catatan": "Portal data.ojk.go.id, bulanan; kredit pemilikan rumah tinggal dan apartemen"
+  "catatan": "Portal data.ojk.go.id, bulanan; KPR sebelum 2023 dari arsip Statistik Perbankan Indonesia. KPR rumah tinggal dan apartemen"
  },
  {
   "indikator": "Harga emas",
