@@ -16,18 +16,23 @@ def disc(cat,cube,tipe,ref):
     return out
 def mdx(cat,q,ref):
     return xmla(f'<Execute xmlns="urn:schemas-microsoft-com:xml-analysis"><Command><Statement>{html.escape(q,quote=False)}</Statement></Command><Properties><PropertyList><Catalog>{cat}</Catalog><Format>Multidimensional</Format></PropertyList></Properties></Execute>',ref)
-for m in [341,338,340,1458,351,355,359,52,58,71,441,72,69]:
+
+def seri(m,cat,cube,meas,kol,where=""):
     ref=f"{B}/Dataset/Dataset/Dataset/{m}"
-    try:
-        t=S.get(ref,timeout=60).text
-        k=re.search(r'"catalog":"([^"]+)","cube":"([^"]+)"',t)
-        if not k: P("METRIC",m,"tanpa cube",re.findall(r'"catalog"[^}]{0,200}',t)[:1]); continue
-        cat,cube=k.groups(); P("METRIC",m,cat,cube,re.search(r'var satuan = "([^"]*)"',t).group(1) if re.search(r'var satuan = "([^"]*)"',t) else "", re.findall(r'"dataField":"([^"]+)"',t)[:12])
-        P("  measures",[x.get("MEASURE_CAPTION") for x in disc(cat,cube,"MDSCHEMA_MEASURES",ref)])
-        hs=[x for x in disc(cat,cube,"MDSCHEMA_HIERARCHIES",ref) if x.get("DIMENSION_TYPE")!="2"]
-        for h in hs[:25]:
-            u=h["HIERARCHY_UNIQUE_NAME"]
-            r=mdx(cat,f"SELECT {{}} ON COLUMNS, {u}.MEMBERS ON ROWS FROM [{cube}]",ref)
-            c=re.findall(r"<Caption>([^<]*)</Caption>",r.text)
-            P("   dim",u,len(c),c[:28]+(["...",]+c[-3:] if len(c)>28 else []) if c else r.text[:200])
-    except Exception as e: P("METRIC",m,"ERR",repr(e)[:200])
+    r=mdx(cat,f"SELECT {{{kol}}} ON COLUMNS, NON EMPTY [Bulan].[Bulan].[Bulan].MEMBERS ON ROWS FROM [{cube}] WHERE ([Measures].[{meas}]{where})",ref)
+    x=ET.fromstring(r.content); ns={"m":"urn:schemas-microsoft-com:xml-analysis:mddataset"}
+    if "Fault" in r.text or not x.findall(".//m:Axis",ns): P("FAULT",m,re.sub(r"<[^>]+>"," ",r.text)[:400]); return
+    ax=[[ [c.text for c in t.findall(".//m:Caption",ns)][0] for t in a.findall(".//m:Tuple",ns)] for a in x.findall(".//m:Axis",ns) if a.get("name")!="SlicerAxis"]
+    n=len(ax[0]); v={int(c.get("CellOrdinal")):c.find("m:Value",ns).text for c in x.findall(".//m:Cell",ns) if c.find("m:Value",ns) is not None}
+    P("SERI",m,cube,where,"kolom",ax[0],"baris",len(ax[1]))
+    for i in ([0,1,2,12] if len(ax[1])>20 else [0])+list(range(max(0,len(ax[1])-14),len(ax[1]))): P("   ",ax[1][i],[v.get(i*n+k) for k in range(n)])
+BU="PORTALSJKCUBE_BU"; SJ="PORTALSJKCUBE"
+seri(341,BU,"BU_DanaPihakKetiga","Dana Pihak Ketiga","[KBMI].[KBMI].MEMBERS")
+seri(340,BU,"BU_KreditdanPembiayaanEntitas","Kredit dan Pembiayaan Entitas","[Kualitas Kredit].[Kualitas Kredit].MEMBERS")
+seri(340,BU,"BU_KreditdanPembiayaanEntitas","Kredit dan Pembiayaan Entitas","[Kategori UMKM].[Jenis Usaha].MEMBERS")
+seri(340,BU,"BU_KreditdanPembiayaanEntitas","Kredit dan Pembiayaan Entitas","[Sektor Ekonomi].[Sektor Ekonomi].MEMBERS")
+seri(1458,BU,"BU_SukuBunga_KreditdanPembiayaan","Suku Bunga","[Sektor Ekonomi].[Sektor Ekonomi].MEMBERS",",[Mata Uang].[Mata Uang].&[001. Rupiah]")
+seri(1458,BU,"BU_SukuBunga_KreditdanPembiayaan","Suku Bunga","[Jenis Penggunaan].[Jenis Penggunaan].MEMBERS",",[Mata Uang].[Mata Uang].&[001. Rupiah]")
+for a in ["Total Pembiayaan Berdasarkan Jenis Akad","Total Pembiayaan Berdasarkan Sektor Ekonomi"]: seri(355,BU,"BU_Syariah_PembiayaanEntitas",a,"[Kategori Bank].[Kategori Bank].MEMBERS")
+seri(351,BU,"BU_Syariah_RasioKeuangan","Rasio Keuangan","[Akun].[Akun].MEMBERS",",[Kategori Bank].[Kategori Bank].&[BUS]")
+seri(52,SJ,"Asuransi_Premi dan Klaim","Nilai Premi dan Klaim","[Akun].[Akun].MEMBERS",",[Jenis Usaha].[Jenis Usaha].&[Asuransi Umum]")
