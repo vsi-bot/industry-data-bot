@@ -1,21 +1,14 @@
-import requests, re, json, io, zipfile
+import requests, re, json
 from sumber import UA
 def P(*a): print("PROBE", *a, flush=True)
 B="https://data.ojk.go.id/SJKPublic"; S=requests.Session(); S.headers.update(UA)
-t=S.get(B+"/Master/SPISPS",timeout=60).text
-for m in re.finditer(r'(GetGridData|SPISPS/Download)',t): P("KODE",re.sub(r"\s+"," ",t[max(0,m.start()-350):m.start()+350]))
-r=S.get(B+"/Master/SPISPS/GetGridData",timeout=60,headers={"X-Requested-With":"XMLHttpRequest"}); P("GRID",r.status_code,r.headers.get("content-type"),r.text[:1500])
-try:
-    d=r.json(); d=d.get("data",d) if isinstance(d,dict) else d; P("N",len(d))
-    for x in d[:6]+d[-3:]: P("BARIS",json.dumps(x)[:400])
-    ids=[next((v for k,v in x.items() if re.search(r"id$",k,re.I)),None) for x in d]
-    for i in ids[:2]:
-        f=S.get(f"{B}/Master/SPISPS/Download/{i}",timeout=120); P("UNDUH",i,f.status_code,f.headers.get("content-type"),f.headers.get("content-disposition"),len(f.content),f.content[:4])
-        if f.content[:2]==b"PK":
-            z=zipfile.ZipFile(io.BytesIO(f.content)); P("ZIP",z.namelist()[:12])
-            try:
-                import openpyxl; wb=openpyxl.load_workbook(io.BytesIO(f.content),read_only=True); P("SHEET",len(wb.sheetnames),wb.sheetnames[:80])
-            except Exception as e: P("bukan xlsx",str(e)[:80])
-except Exception as e: P("ERR",repr(e)[:200])
-j=S.get(B+"/WebSite/Public/GetIndustriData",timeout=60).json()["data"]
-for x in j: P("DATASET",x["IndustriParentName"],"/",x["IndustriName"],"|",[(p["MetricID"],p["MetricName"][:60],p["dateStr"]) for p in x["poss"]][:25])
+X={"X-Requested-With":"XMLHttpRequest"}
+t=S.get(B+"/Dataset/Dataset",timeout=60).text
+for i,sc in enumerate(re.findall(r"<script[^>]*>(.*?)</script>",t,re.S)):
+    if re.search(r"GetGridMeasure|SaveMeasures|GetMetricData|Dataset/Dataset/Dataset|function ",sc) and "SJKPublic" in sc: P("SC",i,re.sub(r"\s+"," ",sc)[:9000])
+for u in ["/WebSite/Public/DetailSJKSet?id=341","/Website/Public/Detail?id=341","/WebSite/Public/DetailSJKSet/341","/Dataset/Dataset/Dataset/341","/Website/Public/Detail/341"]:
+    try:
+        r=S.get(B+u,timeout=60); P("URL",u,r.status_code,len(r.text),r.url[:120],re.sub(r"\s+"," ",re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>"," ",r.text,flags=re.S))[:300])
+        for m in sorted(set(re.findall(r'["\'](/SJKPublic/(?!assets|images|css|js)[^"\']+)["\']',r.text))): 
+            if m not in t: P("   baru",m)
+    except Exception as e: P("URL",u,"ERR",str(e)[:80])
