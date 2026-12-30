@@ -1,0 +1,13 @@
+name: probe alternatif (sementara)
+on:
+  push:
+    branches: [probe-alternatif]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests websocket-client && python probe_alt.py
+        env:
+          BPS_API_KEY: ${{ secrets.BPS_API_KEY }}
