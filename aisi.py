@@ -20,7 +20,14 @@ def _angka(x):
 
 
 def ambil():
-    t = requests.get("https://www.aisi.or.id/statistic/", headers=UA, timeout=60).text
+    for coba in range(3):  # situs AISI kadang lambat/putus; diulang sebelum dianggap gagal
+        try:
+            t = requests.get("https://www.aisi.or.id/statistic/", headers=UA, timeout=60).text
+            if "Year 20" in t:
+                break
+        except requests.RequestException:
+            t = ""
+        __import__("time").sleep(15 * (coba + 1))
     dom, cbu, ckd = {}, {}, {}
     for m in re.finditer(r"<table.*?</table>", t, re.S):
         th = re.search(r"Year\s+(20\d\d)\s*$", _sel(t[max(0, m.start() - 400):m.start()]))

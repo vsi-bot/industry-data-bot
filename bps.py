@@ -13,9 +13,15 @@ KEY = os.getenv("BPS_API_KEY", "")
 
 
 def _get(path):
-    r = requests.get(f"{B}/{path}/key/{KEY}", timeout=60)
-    r.raise_for_status()
-    return r.json()
+    for coba in range(3):  # koneksi ke BPS kadang putus sesaat
+        try:
+            r = requests.get(f"{B}/{path}/key/{KEY}", timeout=60)
+            r.raise_for_status()
+            return r.json()
+        except requests.ConnectionError:
+            if coba == 2:
+                raise
+            time.sleep(10 * (coba + 1))
 
 
 def _tahun(var):
