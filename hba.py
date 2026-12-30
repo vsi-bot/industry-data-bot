@@ -101,3 +101,12 @@ def baris(cache, stamp):
             for k, v in c["nilai"].items():
                 r.setdefault(k, v)
     return [[p] + [per[p].get(k, "") for k, _ in KOLOM] + [f"Kepmen ESDM {per[p]['nomor']} (OCR)", per[p]["url"], stamp] for p in sorted(per)]
+
+
+def minerba_pulih():
+    """Cek situs resmi minerba.esdm.go.id; True bila halaman harga acuan sudah tidak dalam perbaikan."""
+    try:
+        t = requests.get("https://www.minerba.esdm.go.id/harga_acuan", headers=UA, timeout=40).text
+        return not re.search(r"sedang dalam perbaikan", t, re.I)
+    except Exception:
+        return False

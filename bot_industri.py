@@ -216,6 +216,9 @@ def main():
                     tabs, sumber_dipakai, sejak, akhir, catatan])
         if status in ("Tidak tersedia", "Gagal") or g or basi:
             catat.append([k["indikator"], k["jenis"], catatan, stamp])
+    if not HANYA and hba.minerba_pulih():
+        print("[INFO] minerba.esdm.go.id sudah bisa diakses lagi")
+        catat.append(["Harga Batubara Acuan (HBA)", "Komoditas", "Situs minerba.esdm.go.id sudah bisa diakses lagi: sumber HBA/HMA bisa dipindah dari OCR Kepmen ke situs resmi", stamp])
     for k, v in galat_reg.items():
         catat.append([f"Pemantau regulasi: JDIH {k}", "Regulasi", f"Sumber gagal dibaca: {v}", stamp])
     post({"aksi": "ganti", "tab": "Katalog", "rows": kat})
