@@ -1,31 +1,46 @@
-import os, requests, urllib.parse, time, re
+import os, requests, time, re, io, json
 from sumber import tv, UA
 def P(*a): print("PROBE", *a, flush=True)
-for s in ["ECONOMICS:IDCARS","ECONOMICS:IDTVS","ECONOMICS:IDMPMI","ECONOMICS:IDMANPMI","ECONOMICS:IDBCOI","ECONOMICS:IDCCI","ECONOMICS:IDRSYY","ECONOMICS:IDLG","ECONOMICS:IDHPI","ECONOMICS:IDRPPYY","ECONOMICS:IDRPI","ECONOMICS:IDM2","ECONOMICS:IDCOP","ECONOMICS:IDCP","ECONOMICS:IDELEP","ECONOMICS:IDFDI","ECONOMICS:IDFDIYY","ECONOMICS:IDMS","ECONOMICS:IDLPS","ECONOMICS:IDCBBS","ECONOMICS:IDGCP",
-          "NYMEX:JNC1!","NYMEX:NCP1!","NYMEX:MNC1!","NYMEX:C01!","NYMEX:PP1!","DCE:PP1!","DCE:L1!","DCE:EG1!","NYMEX:AFE1!","NYMEX:MB1!","NYMEX:PG1!","NYMEX:B01!","CBOT:EH1!","NYMEX:CU1!","CBOT:ZC1!","ICEUS:SB1!","TVC:BDIY","INDEX:BDI","LME:NI1!","SGX:FEF1!","NYMEX:FL1!","CME:PLP1!","BURSA:FPOL1!"]:
+H=dict(UA, Origin="https://www.tradingview.com", Referer="https://www.tradingview.com/")
+seen={}
+for q in ["indonesia car","indonesia manufacturing pmi","indonesia non performing loans","indonesia deposit","indonesia house price","indonesia motorbike","indonesia coal","indonesia crude oil production","indonesia cement","indonesia electricity","indonesia foreign direct investment","indonesia loans","indonesia mortgage","indonesia retail","indonesia construction","indonesia government spending","indonesia lending rate"]:
     try:
-        d = tv(s); k = sorted(d); P("TV", s, len(d), k[0], k[-1], d[k[-1]])
-    except Exception as e: P("TV", s, "X", str(e)[:90])
-for n,u in {"NOAA ONI":"https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt","NOAA ONI2":"https://psl.noaa.gov/data/correlation/oni.data",
-  "BIS harga properti ID":"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_SPP/1.0/Q.ID.N.628?format=csv","BIS kredit ID":"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q.ID.P.A.M.770.A?format=csv",
-  "IMF FSI NPL":"https://api.imf.org/external/sdmx/2.1/data/FSI/","WB pink":"https://www.worldbank.org/en/research/commodity-markets",
-  "WB NPL ID":"https://api.worldbank.org/v2/country/IDN/indicator/FB.AST.NPER.ZS?format=json","WB kontainer":"https://api.worldbank.org/v2/country/IDN/indicator/IS.SHP.GOOD.TU?format=json",
-  "JODI":"https://www.jodidata.org/","OJK data":"https://data.ojk.go.id/","OJK portal":"https://data.ojk.go.id/SJKPublic","OJK statistik":"https://ojk.go.id/id/data-dan-statistik/Default.aspx",
-  "SSE SCFI":"https://en.sse.net.cn/indices/scfinew.jsp","Bapanas api":"https://api-panelhargav2.badanpangan.go.id/api/front/harga-pangan-informasi?province_id=&city_id=&level_harga_id=1",
-  "PIHPS":"https://www.bi.go.id/hargapangan","BKPM":"https://nswi.bkpm.go.id/data_statistik","Kemenkeu APBN KiTa":"https://media.kemenkeu.go.id/","data.go.id":"https://data.go.id/","satudata ESDM":"https://satudata.esdm.go.id/","Handbook ESDM":"https://www.esdm.go.id/id/publikasi/handbook-of-energy-economic-statistics-of-indonesia"}.items():
+        j=requests.get("https://symbol-search.tradingview.com/symbol_search/v3/",params={"text":q,"search_type":"economic","hl":0,"lang":"en"},headers=H,timeout=30)
+        for s in j.json().get("symbols",[]):
+            if s.get("country","ID")=="ID" or s.get("symbol","").startswith("ID"): seen[s["symbol"]]=s.get("description")
+        if j.status_code!=200: P("SEARCH",q,j.status_code)
+    except Exception as e: P("SEARCH",q,"ERR",str(e)[:80])
+P("SIMBOL",seen)
+for q in ["naphtha","propane","ethanol","polypropylene","ammonia","urea","nickel pig iron","pulp","thermal coal","corn dalian"]:
     try:
-        r = requests.get(u, headers=UA, timeout=35); t=r.text
-        P("WEB", n, r.status_code, len(t), re.findall(r'https?://[^"\' ]*(?:Monthly|pink)[^"\' ]*xlsx', t)[:2], repr(re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",t))[-220 if "BIS" in n or "ONI" in n else 0:][:220]))
-    except Exception as e: P("WEB", n, "ERR", type(e).__name__)
+        j=requests.get("https://symbol-search.tradingview.com/symbol_search/v3/",params={"text":q,"search_type":"futures","hl":0,"lang":"en"},headers=H,timeout=30).json()
+        P("FUT",q,[(s.get("exchange"),s["symbol"],s.get("description","")[:45]) for s in j.get("symbols",[])[:8]])
+    except Exception as e: P("FUT",q,"ERR",str(e)[:80])
+for s in seen:
+    if re.search(r"car|vehicle|pmi|non.perf|deposit|house|hous|motor|coal|crude|cement|electric|direct inv|loan|mortg|construct|lending",seen[s] or "",re.I):
+        try: d=tv("ECONOMICS:"+s); k=sorted(d); P("TV",s,seen[s],len(d),k[0],k[-1],d[k[-1]])
+        except Exception as e: P("TV",s,seen[s],"X",str(e)[-60:])
+import openpyxl
+try:
+    c=requests.get("https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",headers=UA,timeout=60).content
+    ws=openpyxl.load_workbook(io.BytesIO(c),read_only=True,data_only=True)["Monthly Prices"]; rows=list(ws.iter_rows(values_only=True))
+    h=next(r for r in rows if r and any(isinstance(x,str) and "Crude oil" in x for x in r)); last=[r for r in rows if r[0]][-1]
+    P("PINK",last[0],list(zip(h,last))[1:])
+except Exception as e: P("PINK ERR",e)
 K=os.getenv("BPS_API_KEY",""); B="https://webapi.bps.go.id/v1/api"
-for kw in ["harga properti","batu bara","listrik","peti kemas","penanaman modal asing","konstruksi","semen","kredit","simpanan","jagung","ayam","sawit","lifting","minyak bumi","rokok","telepon seluler","internet","rumah sakit","kendaraan bermotor","asuransi"]:
-    for c in range(3):
+def g(p):
+    for i in range(5):
         try:
-            d=requests.get(f"{B}/list/model/var/lang/ind/domain/0000/keyword/{urllib.parse.quote(kw)}/key/{K}",timeout=40).json().get("data")
-            if isinstance(d,list) and len(d)>1:
-                P("BPS",kw,d[0].get("total"),"; ".join(f"{x.get('var_id')}:{x.get('title','')[:75]}[{x.get('unit','')}]" for x in d[1][:9]))
-            else: P("BPS",kw,"kosong")
-            break
-        except Exception as e:
-            if c==2: P("BPS",kw,"ERR",type(e).__name__)
-            time.sleep(4)
+            r=requests.get(f"{B}/{p}/key/{K}",timeout=40); r.raise_for_status(); return r.json()
+        except Exception: time.sleep(3)
+    return {}
+for v in [2549,2547,1960,1962,691,1970,383,2505,2507,673]:
+    d=g(f"list/model/th/lang/ind/domain/0000/var/{v}/page/1").get("data") or []
+    if len(d)<2: P("BPS",v,"gagal"); continue
+    pg=d[0].get("pages",1); th=d[1]+((g(f"list/model/th/lang/ind/domain/0000/var/{v}/page/{pg}").get("data") or [0,[]])[1] if pg>1 else [])
+    m=max(th,key=lambda x:int(x["th_id"])); j=g(f"list/model/data/lang/ind/domain/0000/var/{v}/th/{m['th_id']}")
+    P("BPS",v,"tahun",min(x["th"] for x in th),"-",m["th"],[x.get("label") for x in j.get("var",[])],"baris",[x["label"][:40] for x in j.get("vervar",[])][:14],"sub",[x["label"] for x in j.get("turvar",[])][:5],"periode",[x["label"] for x in j.get("turtahun",[])],"n",len(j.get("datacontent") or {}),list((j.get("datacontent") or {}).items())[-2:])
+for n,u in {"SCFI":"https://en.sse.net.cn/currentIndex?indexName=scfi","OJK":"https://data.ojk.go.id/SJKPublic"}.items():
+    r=requests.get(u,headers=dict(UA,**{"X-Requested-With":"XMLHttpRequest"}),timeout=40); t=r.text
+    P(n,r.status_code,r.headers.get("content-type"),t[:500].replace("\n"," ") if n=="SCFI" else [ (h[:90],re.sub(r"<[^>]+>|\s+"," ",x).strip()[:70]) for h,x in re.findall(r'href="([^"]+)"[^>]*>(.*?)</a>',t,re.S)][:40])
+    if n=="OJK": P("OJK teks",re.sub(r"\s+"," ",re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>"," ",t,flags=re.S))[:900]); P("OJK url",sorted(set(re.findall(r'["\'](/?SJKPublic/[^"\']+)["\']',t)))[:30])
