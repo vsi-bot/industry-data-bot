@@ -1,6 +1,6 @@
 {
  "ALUMINIUM": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 2560.0,
   "sejak": "2008-01-02",
@@ -8,17 +8,26 @@
   "tab": "Aluminium LME",
   "terakhir": "2026-12-29"
  },
- "BRENT": {
-  "dicek": "2026-12-30 09:55 WIB",
+ "AMONIA": {
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
-  "nilai": 86.4,
+  "nilai": 589.0,
+  "sejak": "2023-09-29",
+  "sumber": "tv SGX:AMAF1!",
+  "tab": "Amonia",
+  "terakhir": "2026-12-28"
+ },
+ "BRENT": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 86.38,
   "sejak": "2007-07-30",
   "sumber": "yahoo BZ=F",
   "tab": "Minyak Brent",
   "terakhir": "2026-12-30"
  },
  "BUNGKIL": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 341.1,
   "sejak": "2000-05-15",
@@ -27,16 +36,34 @@
   "terakhir": "2026-12-30"
  },
  "CPO": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
-  "nilai": 4768.0,
+  "nilai": 4761.0,
   "sejak": "2006-08-10",
   "sumber": "tv MYX:FCPO1!",
   "tab": "CPO",
   "terakhir": "2026-12-29"
  },
+ "DPK": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 10548.94,
+  "sejak": "2023-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "DPK perbankan",
+  "terakhir": "2026-10"
+ },
+ "DPK_YOY": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 8.15,
+  "sejak": "2024-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "DPK perbankan",
+  "terakhir": "2026-10"
+ },
  "EKSPOR_BATUBARA": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 30446.9,
   "sejak": "2022-01",
@@ -45,16 +72,25 @@
   "terakhir": "2026-10"
  },
  "EMAS": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
-  "nilai": 3560.0,
+  "nilai": 3563.0,
   "sejak": "2000-08-30",
   "sumber": "yahoo GC=F",
   "tab": "Emas",
   "terakhir": "2026-12-30"
  },
+ "ETANOL": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 1.59,
+  "sejak": "2007-07-23",
+  "sumber": "tv NYMEX:CU1!",
+  "tab": "Etanol",
+  "terakhir": "2026-12-28"
+ },
  "GANDUM": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 548.5,
   "sejak": "2000-07-17",
@@ -63,7 +99,7 @@
   "terakhir": "2026-12-30"
  },
  "HBA": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 126.81,
   "sejak": "2022-05",
@@ -72,7 +108,7 @@
   "terakhir": "2026-10 P2"
  },
  "HBA_I": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 93.62,
   "sejak": "2022-04",
@@ -81,7 +117,7 @@
   "terakhir": "2026-10 P2"
  },
  "HBA_II": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 66.1,
   "sejak": "2022-04",
@@ -90,7 +126,7 @@
   "terakhir": "2026-10 P2"
  },
  "HBA_III": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 50.05,
   "sejak": "2022-12",
@@ -99,16 +135,16 @@
   "terakhir": "2026-11 P2"
  },
  "HMA_NIKEL": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 15427.0,
-  "sejak": "2022-01",
+  "sejak": "2021-02",
   "sumber": "Kepmen ESDM (OCR)",
   "tab": "HBA & HMA",
   "terakhir": "2026-12 P2"
  },
  "HRC": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 1492.0,
   "sejak": "2008-10-20",
@@ -117,7 +153,7 @@
   "terakhir": "2026-12-29"
  },
  "ICP": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 95.11,
   "sejak": "2019-01",
@@ -125,8 +161,17 @@
   "tab": "ICP",
   "terakhir": "2026-11"
  },
+ "JAGUNG": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 444.5,
+  "sejak": "2000-07-17",
+  "sumber": "yahoo ZC=F",
+  "tab": "Jagung CBOT",
+  "terakhir": "2026-12-30"
+ },
  "JKM": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 20.455,
   "sejak": "2014-07-28",
@@ -135,7 +180,7 @@
   "terakhir": "2026-12-28"
  },
  "KAKAO": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 5526.0,
   "sejak": "2007-02-15",
@@ -144,7 +189,7 @@
   "terakhir": "2026-12-29"
  },
  "KOKAS": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 255.5,
   "sejak": "2015-02-12",
@@ -153,7 +198,7 @@
   "terakhir": "2026-12-28"
  },
  "KONSUMSI_RT": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 5.04,
   "sejak": "2010-Q1",
@@ -162,7 +207,7 @@
   "terakhir": "2026-Q3"
  },
  "KOPI": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 282.05,
   "sejak": "2000-01-03",
@@ -170,8 +215,107 @@
   "tab": "Kopi",
   "terakhir": "2026-12-29"
  },
+ "KPR": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 833.36,
+  "sejak": "2023-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "KPR",
+  "terakhir": "2026-10"
+ },
+ "KPR_BUNGA": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 6.74,
+  "sejak": "2023-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "KPR",
+  "terakhir": "2026-10"
+ },
+ "KPR_NPL": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 3.36,
+  "sejak": "2023-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "KPR",
+  "terakhir": "2026-10"
+ },
+ "KPR_YOY": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 4.49,
+  "sejak": "2024-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "KPR",
+  "terakhir": "2026-10"
+ },
+ "KREDIT": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 9410.24,
+  "sejak": "2023-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "NPL perbankan",
+  "terakhir": "2026-10"
+ },
+ "KREDIT_YOY": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 13.11,
+  "sejak": "2024-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "NPL perbankan",
+  "terakhir": "2026-10"
+ },
+ "LPG": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 659.726,
+  "sejak": "2012-12-16",
+  "sumber": "tv NYMEX:A9N1!",
+  "tab": "LPG propana",
+  "terakhir": "2026-12-28"
+ },
+ "MINYAK": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 546.0,
+  "sejak": "1973-01",
+  "sumber": "TradingView IDCOP",
+  "tab": "Produksi minyak",
+  "terakhir": "2026-08"
+ },
+ "MINYAK_YOY": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": -8.39,
+  "sejak": "1974-01",
+  "sumber": "TradingView IDCOP",
+  "tab": "Produksi minyak",
+  "terakhir": "2026-08"
+ },
+ "MOBIL": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 81482.0,
+  "sejak": "1999-01",
+  "sumber": "TradingView IDCAR",
+  "tab": "Penjualan mobil",
+  "terakhir": "2026-10"
+ },
+ "MOBIL_YOY": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 10.08,
+  "sejak": "2000-01",
+  "sumber": "TradingView IDCAR",
+  "tab": "Penjualan mobil",
+  "terakhir": "2026-10"
+ },
  "MOTOR_DOMESTIK": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 596042,
   "sejak": "2021-01",
@@ -180,7 +324,7 @@
   "terakhir": "2026-11"
  },
  "MOTOR_EKSPOR_CBU": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 64323,
   "sejak": "2021-01",
@@ -189,7 +333,7 @@
   "terakhir": "2026-11"
  },
  "MOTOR_EKSPOR_CKD": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 703404,
   "sejak": "2025-01",
@@ -197,8 +341,44 @@
   "tab": "Penjualan sepeda motor",
   "terakhir": "2026-11"
  },
+ "MULTIFINANCE": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 521.07,
+  "sejak": "2020-08",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "Piutang multifinance",
+  "terakhir": "2026-10"
+ },
+ "MULTIFINANCE_NPF": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 3.42,
+  "sejak": "2020-08",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "Piutang multifinance",
+  "terakhir": "2026-10"
+ },
+ "MULTIFINANCE_YOY": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": -2.07,
+  "sejak": "2021-08",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "Piutang multifinance",
+  "terakhir": "2026-10"
+ },
+ "NAFTA": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 820.936,
+  "sejak": "2007-07-22",
+  "sumber": "tv NYMEX:JA1!",
+  "tab": "Nafta",
+  "terakhir": "2026-12-27"
+ },
  "NEWC": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 154.0,
   "sejak": "2008-12-05",
@@ -207,7 +387,7 @@
   "terakhir": "2026-12-29"
  },
  "NIKEL": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 14625.0,
   "sejak": "2008-01-02",
@@ -215,8 +395,107 @@
   "tab": "Nikel LME",
   "terakhir": "2026-12-29"
  },
+ "NPL": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 2.03,
+  "sejak": "2023-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "NPL perbankan",
+  "terakhir": "2026-10"
+ },
+ "NPL_NOM": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 191.4,
+  "sejak": "2023-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "NPL perbankan",
+  "terakhir": "2026-10"
+ },
+ "ONI": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 2.73,
+  "sejak": "1950-01",
+  "sumber": "NOAA CPC",
+  "tab": "El Nino (ONI)",
+  "terakhir": "2026-10"
+ },
+ "PDB_KONSTRUKSI": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 355.05,
+  "sejak": "2010-Q1",
+  "sumber": "TradingView IDGDPC",
+  "tab": "PDB konstruksi",
+  "terakhir": "2026-Q3"
+ },
+ "PDB_KONSTRUKSI_YOY": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 6.42,
+  "sejak": "2011-Q1",
+  "sumber": "TradingView IDGDPC",
+  "tab": "PDB konstruksi",
+  "terakhir": "2026-Q3"
+ },
+ "PMA": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 270.2,
+  "sejak": "2010-Q1",
+  "sumber": "TradingView IDFDI",
+  "tab": "Realisasi PMA",
+  "terakhir": "2026-Q3"
+ },
+ "PMA_YOY": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 27.45,
+  "sejak": "2011-Q1",
+  "sumber": "TradingView IDFDI",
+  "tab": "Realisasi PMA",
+  "terakhir": "2026-Q3"
+ },
+ "PREMI": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 102.68,
+  "sejak": "2017-12",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "Premi asuransi umum",
+  "terakhir": "2026-10"
+ },
+ "PREMI_YOY": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 4.15,
+  "sejak": "2018-12",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "Premi asuransi umum",
+  "terakhir": "2026-10"
+ },
+ "PROPERTI": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 111.02,
+  "sejak": "2018-Q1",
+  "sumber": "TradingView IDHPIYY, IDHPI",
+  "tab": "Harga properti",
+  "terakhir": "2026-Q3"
+ },
+ "PROPERTI_YOY": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 0.58,
+  "sejak": "2003-Q1",
+  "sumber": "TradingView IDHPIYY, IDHPI",
+  "tab": "Harga properti",
+  "terakhir": "2026-Q3"
+ },
  "SBN10": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 8.131,
   "sejak": "2006-09-20",
@@ -224,8 +503,17 @@
   "tab": "Yield SBN 10Y",
   "terakhir": "2026-12-29"
  },
+ "SCFI": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 3881.2,
+  "sejak": "2026-12-18",
+  "sumber": "Shanghai Shipping Exchange",
+  "tab": "Tarif peti kemas SCFI",
+  "terakhir": "2026-12-25"
+ },
  "SUSU": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 3820.0,
   "sejak": "2010-10-07",
@@ -233,8 +521,35 @@
   "tab": "Susu bubuk WMP",
   "terakhir": "2026-12-29"
  },
+ "SYARIAH": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 746.82,
+  "sejak": "2023-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "Pembiayaan syariah",
+  "terakhir": "2026-10"
+ },
+ "SYARIAH_NPF": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 2.22,
+  "sejak": "2025-07",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "Pembiayaan syariah",
+  "terakhir": "2026-10"
+ },
+ "SYARIAH_YOY": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 12.22,
+  "sejak": "2024-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "Pembiayaan syariah",
+  "terakhir": "2026-10"
+ },
  "TEMBAGA": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 11926.0,
   "sejak": "2008-01-02",
@@ -243,7 +558,7 @@
   "terakhir": "2026-12-29"
  },
  "TIMAH": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 40050.0,
   "sejak": "2008-01-02",
@@ -252,7 +567,7 @@
   "terakhir": "2026-12-29"
  },
  "TK_FORMAL": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 61840545,
   "sejak": "2020-02",
@@ -261,13 +576,40 @@
   "terakhir": "2025-08"
  },
  "TK_FORMAL_PERSEN": {
-  "dicek": "2026-12-30 09:55 WIB",
+  "dicek": "2026-12-30 11:07 WIB",
   "format": 2,
   "nilai": 42.2,
   "sejak": "2020-02",
   "sumber": "BPS WebAPI",
   "tab": "Pekerja formal",
   "terakhir": "2025-08"
+ },
+ "UMKM": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 1549.25,
+  "sejak": "2023-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "Kredit UMKM",
+  "terakhir": "2026-10"
+ },
+ "UMKM_NPL": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 4.38,
+  "sejak": "2023-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "Kredit UMKM",
+  "terakhir": "2026-10"
+ },
+ "UMKM_YOY": {
+  "dicek": "2026-12-30 11:07 WIB",
+  "format": 2,
+  "nilai": 3.15,
+  "sejak": "2024-01",
+  "sumber": "OJK (data.ojk.go.id)",
+  "tab": "Kredit UMKM",
+  "terakhir": "2026-10"
  },
  "_hba": {
   "https://jdih.esdm.go.id/dokumen/download?id=2024abskmesdm29k.pdf": {
@@ -710,31 +1052,37 @@
   },
   "https://jdih.esdm.go.id/dokumen/download?id=264.K.MB.01.MEM.B.2022+HBA-HMA+November+2022+Salinan.pdf": {
    "catatan": "",
-   "coba": 0,
-   "nilai": {},
+   "coba": 1,
+   "nilai": {
+    "HMA_NIKEL": 22374.77
+   },
    "nomor": "106.K/HK.02/MEM.B/2021",
-   "periode": "2021-06"
+   "periode": "2021-06",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=Abstrak+Kepmen+ESDM+No+264_K_MB+01_MEM_B_2022.pdf": {
-   "catatan": "",
-   "coba": 0,
+   "catatan": "abstrak tanpa lampiran",
+   "coba": 1,
    "nilai": {},
    "nomor": "85.K/HK.02/MEM.B/2021",
-   "periode": "2021-05"
+   "periode": "2021-05",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=Abstrak+Kepmen+ESDM+No+288_K_MB+01_MEM_B_2022.pdf": {
-   "catatan": "",
-   "coba": 0,
+   "catatan": "abstrak tanpa lampiran",
+   "coba": 1,
    "nilai": {},
    "nomor": "121.K/HK.02/MEM.B/2021",
-   "periode": "2021-07"
+   "periode": "2021-07",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=Abstrak+Kepmen+ESDM+No.+246.K-MB.01-MEM.B-2022.pdf": {
-   "catatan": "",
-   "coba": 0,
+   "catatan": "abstrak tanpa lampiran",
+   "coba": 1,
    "nilai": {},
    "nomor": "41.K/HK.02/MEM.B/2021",
-   "periode": "2021-03"
+   "periode": "2021-03",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=Abstrak+Kepmen+No+27K_MB_01_MEM_B_2023.pdf": {
    "catatan": "abstrak tanpa lampiran",
@@ -745,11 +1093,12 @@
    "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=Abstrak+Kepmen+No+3K_MB_01_MEM_B_2023.pdf": {
-   "catatan": "",
-   "coba": 0,
+   "catatan": "abstrak tanpa lampiran",
+   "coba": 1,
    "nilai": {},
    "nomor": "193.K/HK.02/MEM.B/2021",
-   "periode": "2021-10"
+   "periode": "2021-10",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=Harga+Batubara+Acuan+bulan+APril+2023.pdf": {
    "catatan": "",
@@ -777,10 +1126,13 @@
   },
   "https://jdih.esdm.go.id/dokumen/download?id=Kepmen+227.K-1+%281%29.pdf": {
    "catatan": "",
-   "coba": 0,
-   "nilai": {},
+   "coba": 1,
+   "nilai": {
+    "HMA_NIKEL": 22059.13
+   },
    "nomor": "24.K/HK.02/MEM.B/2021",
-   "periode": "2021-02"
+   "periode": "2021-02",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=Kepmen+245+K.pdf": {
    "catatan": "",
@@ -877,18 +1229,22 @@
    "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=Kepmen+ESDM+No.+246.K-MB.01-MEM.B-2022.pdf": {
-   "catatan": "",
-   "coba": 0,
+   "catatan": "angka tidak terbaca OCR",
+   "coba": 1,
    "nilai": {},
    "nomor": "68.K/HK.02/MEM.B/2021",
-   "periode": "2021-04"
+   "periode": "2021-04",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=Kepmen+ESDM+No.+288.K-MB.01-MEM.B-2022.pdf": {
    "catatan": "",
-   "coba": 0,
-   "nilai": {},
+   "coba": 1,
+   "nilai": {
+    "HMA_NIKEL": 23907.73
+   },
    "nomor": "165.K/HK.02/MEM.B/2021",
-   "periode": "2021-09"
+   "periode": "2021-09",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=Kepmen+HBA+Nomor+50K.pdf": {
    "catatan": "",
