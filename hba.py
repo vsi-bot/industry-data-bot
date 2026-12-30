@@ -52,6 +52,44 @@ def _parse(teks):
     return {k: v for k, v in nilai.items() if BATAS[k][0] <= v <= BATAS[k][1]}
 
 
+def _posisi(img):
+    """Baca tabel berdasarkan posisi kata: angka di kolom Nilai dipasangkan dengan label baris terdekat secara vertikal."""
+    import pytesseract
+    d = pytesseract.image_to_data(img, lang="ind+eng", config="--psm 11", output_type=pytesseract.Output.DICT)
+    w = [(d["text"][i].strip(), d["left"][i], d["top"][i] + d["height"][i] / 2) for i in range(len(d["text"])) if d["text"][i].strip()]
+    lebar = img.size[0]
+    angka = [(t.rstrip("|"), x, y) for t, x, y in w if re.fullmatch(r"\d{1,2}(?:\.\d{3})?,\d{2}\|?", t)]
+    nilai = {}
+    for i, (t, x, y) in enumerate(w):
+        kunci = None
+        if re.fullmatch(r"\(?[\d.,]+", t) and i + 1 < len(w) and w[i + 1][0].startswith("GAR"):
+            # cari "Batubara" dan angka romawi di kiri pada baris yang sama
+            kiri = [a for a, ax, ay in w if abs(ay - y) < 25 and ax < x]
+            rom = next((a for a in reversed(kiri) if re.fullmatch(r"I{1,3}", a)), "")
+            if any(a.startswith("Batubara") for a in kiri):
+                kunci = "HBA" + (f"_{rom}" if rom else "")
+        elif t == "Nikel":
+            kunci = "HMA_NIKEL"
+        if not kunci or kunci in nilai:
+            continue
+        kand = [(abs(ay - y), a) for a, ax, ay in angka if ax > x and ax - x < lebar * 0.45 and abs(ay - y) < 90]
+        if kand:
+            v = _angka(min(kand)[1])
+            if BATAS[kunci][0] <= v <= BATAS[kunci][1]:
+                nilai[kunci] = v
+    return nilai
+
+
+def _cek_urutan(n):
+    """HBA > HBA I > HBA II > HBA III; buang nilai yang melanggar urutan (salah baca OCR)."""
+    urut = [k for k in ("HBA", "HBA_I", "HBA_II", "HBA_III") if k in n]
+    for a, b in zip(urut, urut[1:]):
+        if n[a] <= n[b]:
+            n.pop(b if b != "HBA" else a, None)
+            return _cek_urutan(n)
+    return n
+
+
 def baca(url):
     import fitz, pytesseract
     from PIL import Image
@@ -60,29 +98,35 @@ def baca(url):
         return {}, "abstrak tanpa lampiran"
     nilai = {}
     for p in doc:
-        img = Image.open(io.BytesIO(p.get_pixmap(dpi=300).tobytes("png")))
-        for psm in (6, 4):
-            got = _parse(pytesseract.image_to_string(img, lang="ind+eng", config=f"--psm {psm}"))
-            for k, v in got.items():
-                nilai.setdefault(k, v)
-            if ("HBA" in got) or ("HMA_NIKEL" in got and "HBA" in nilai):
-                break
+        img = Image.open(io.BytesIO(p.get_pixmap(dpi=300).tobytes("png"))).convert("L")
+        teks = pytesseract.image_to_string(img, lang="ind+eng", config="--psm 6")
+        if not re.search(r"GAR|Nikel", teks):
+            continue
+        hasil = [_parse(teks), _posisi(img), _parse(pytesseract.image_to_string(img, lang="ind+eng", config="--psm 4"))]
+        for k in ("HBA", "HBA_I", "HBA_II", "HBA_III", "HMA_NIKEL"):
+            vs = [h[k] for h in hasil if k in h]
+            if vs and k not in nilai:
+                nilai[k] = max(set(vs), key=vs.count)  # suara terbanyak antar-cara baca
+    nilai = _cek_urutan(nilai)
     return nilai, ("" if nilai else "angka tidak terbaca OCR")
 
 
-def ambil(cache, batas=20):
+def ambil(cache, batas=25):
     """cache: {url: {"periode", "nomor", "nilai", "coba", "catatan"}}. Mengembalikan (cache baru, galat run ini)."""
     cache, galat, n = dict(cache), {}, 0
     for per, nomor, url in daftar():
         c = cache.get(url, {"periode": per, "nomor": nomor, "nilai": {}, "coba": 0, "catatan": ""})
-        lengkap = "HBA" in c["nilai"] and "HMA_NIKEL" in c["nilai"]
+        lengkap = all(k in c["nilai"] for k, _ in KOLOM) or c.get("versi") == 2 and c["coba"] >= 1
+        if c.get("versi") != 2 and c["coba"]:
+            c["coba"] = 0  # cara baca lama: baca ulang dengan cara baru
         if lengkap or c["catatan"] == "abstrak tanpa lampiran" or c["coba"] >= 3 or n >= batas:
             cache.setdefault(url, c)
             continue
         n += 1
         try:
             nilai, cat = baca(url)
-            c["nilai"].update(nilai)
+            c["nilai"] = nilai if c.get("versi") != 2 else {**nilai, **c["nilai"]}
+            c["versi"] = 2
             c["catatan"] = cat
         except Exception as e:
             c["catatan"] = f"{type(e).__name__}: {str(e)[:80]}"
