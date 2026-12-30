@@ -142,7 +142,7 @@ def baris(cache, stamp):
     for url, c in cache.items():
         if c["nilai"]:
             r = per.setdefault(c["periode"], {"nomor": c["nomor"], "url": url})
-            for k, v in c["nilai"].items():
+            for k, v in _cek_urutan(dict(c["nilai"])).items():
                 r.setdefault(k, v)
     return [[p] + [per[p].get(k, "") for k, _ in KOLOM] + [f"Kepmen ESDM {per[p]['nomor']} (OCR)", per[p]["url"], stamp] for p in sorted(per)]
 
