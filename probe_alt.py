@@ -1,19 +1,21 @@
-import requests, re, json
-from sumber import tv, UA
+import requests, re, json, io, zipfile
+from sumber import UA
 def P(*a): print("PROBE", *a, flush=True)
-for s in ["NYMEX:JA1!","NYMEX:MJN1!","NYMEX:PPP1!","SGX:AMAF1!","NYMEX:A9N1!","NYMEX:A7E1!","SGX:M42F1!","NYMEX:EHL1!","SHFE:NI1!","ECONOMICS:IDCAR","ECONOMICS:IDMBKS"]:
-    try: d=tv(s); k=sorted(d); P("TV",s,len(d),k[0],k[-1],d[k[-1]], [d[x] for x in k[-4:]])
-    except Exception as e: P("TV",s,"X",str(e)[-70:])
 B="https://data.ojk.go.id/SJKPublic"; S=requests.Session(); S.headers.update(UA)
-for p in ["/Master/SPISPS","/Dataset/Dataset"]:
-    try:
-        r=S.get(B+p,timeout=60); t=r.text; P("OJK",p,r.status_code,len(t))
-        P("  url",sorted(set(re.findall(r'["\'](/?SJKPublic/(?!assets|images)[^"\']+)["\']',t)))[:40])
-        P("  file",re.findall(r'[^"\' ]+\.(?:xlsx?|pdf|zip|csv)[^"\' ]*',t)[:15])
-        P("  teks",re.sub(r"\s+"," ",re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>"," ",t,flags=re.S))[:900])
-        for m in re.finditer(r'(?:url|loadUrl)\s*:\s*["\']([^"\']+)["\']([^}]{0,250})',t): P("  ajax",m.group(1),re.sub(r"\s+"," ",m.group(2))[:200])
-    except Exception as e: P("OJK",p,"ERR",str(e)[:100])
-for p in ["/WebSite/Public/GetIndustriData","/WebSite/Public/GetSubAreaIndustri","/WebSite/Public/GetListSJKIndex","/WebSite/Home/GetRefAreaIndustriID"]:
-    for m in ("get","post"):
-        try: r=getattr(S,m)(B+p,timeout=40,headers={"X-Requested-With":"XMLHttpRequest"}); P("API",m,p,r.status_code,r.headers.get("content-type"),r.text[:700].replace("\n"," "))
-        except Exception as e: P("API",p,"ERR",str(e)[:80])
+t=S.get(B+"/Master/SPISPS",timeout=60).text
+for m in re.finditer(r'(GetGridData|SPISPS/Download)',t): P("KODE",re.sub(r"\s+"," ",t[max(0,m.start()-350):m.start()+350]))
+r=S.get(B+"/Master/SPISPS/GetGridData",timeout=60,headers={"X-Requested-With":"XMLHttpRequest"}); P("GRID",r.status_code,r.headers.get("content-type"),r.text[:1500])
+try:
+    d=r.json(); d=d.get("data",d) if isinstance(d,dict) else d; P("N",len(d))
+    for x in d[:6]+d[-3:]: P("BARIS",json.dumps(x)[:400])
+    ids=[next((v for k,v in x.items() if re.search(r"id$",k,re.I)),None) for x in d]
+    for i in ids[:2]:
+        f=S.get(f"{B}/Master/SPISPS/Download/{i}",timeout=120); P("UNDUH",i,f.status_code,f.headers.get("content-type"),f.headers.get("content-disposition"),len(f.content),f.content[:4])
+        if f.content[:2]==b"PK":
+            z=zipfile.ZipFile(io.BytesIO(f.content)); P("ZIP",z.namelist()[:12])
+            try:
+                import openpyxl; wb=openpyxl.load_workbook(io.BytesIO(f.content),read_only=True); P("SHEET",len(wb.sheetnames),wb.sheetnames[:80])
+            except Exception as e: P("bukan xlsx",str(e)[:80])
+except Exception as e: P("ERR",repr(e)[:200])
+j=S.get(B+"/WebSite/Public/GetIndustriData",timeout=60).json()["data"]
+for x in j: P("DATASET",x["IndustriParentName"],"/",x["IndustriName"],"|",[(p["MetricID"],p["MetricName"][:60],p["dateStr"]) for p in x["poss"]][:25])
