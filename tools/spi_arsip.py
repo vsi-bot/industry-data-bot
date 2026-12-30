@@ -1,6 +1,6 @@
 """Sekali pakai: baca arsip Excel Statistik Perbankan Indonesia (edisi Desember) dari portal OJK
 untuk riwayat sebelum portal data (Jan 2023). Hasil dicetak sebagai JSON, disimpan di data/spi_arsip.json. Satuan Rp miliar."""
-import io, json, re, sys
+import io, json, re, time
 import openpyxl, requests
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"}
@@ -40,10 +40,17 @@ def main():
         if "PDF" not in x["DisplayLabelName"] and "Perbankan Indonesia" in x["DisplayLabelName"]:
             idx.setdefault((x["PeriodeTahun"], x["PeriodeBulan"]), x["SpispsId"])
     out = {}
-    for th in range(2012, 2025):
+    for th in range(2024, 2011, -1):
         if (th, 12) not in idx:
             print("ARSIP tidak ada", th); continue
-        c = S.get(f"{B}/Master/SPISPS/Download/{idx[(th, 12)]}", timeout=240).content
+        t0, c = time.time(), b""
+        print("ARSIP unduh", th, flush=True)
+        with S.get(f"{B}/Master/SPISPS/Download/{idx[(th, 12)]}", timeout=60, stream=True) as r:
+            for bag in r.iter_content(65536):
+                c += bag
+                if time.time() - t0 > 90:
+                    break
+        print("ARSIP", th, len(c), round(time.time() - t0), "dtk", r.headers.get("content-disposition", "")[-40:], flush=True)
         try:
             wb = openpyxl.load_workbook(io.BytesIO(c), read_only=True, data_only=True)
         except Exception as e:
