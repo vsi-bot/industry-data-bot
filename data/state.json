@@ -1,6 +1,6 @@
 {
  "ALUMINIUM": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 2560.0,
   "sejak": "2008-01-02",
@@ -9,25 +9,25 @@
   "terakhir": "2026-12-29"
  },
  "BRENT": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
-  "nilai": 86.32,
+  "nilai": 86.41,
   "sejak": "2007-07-30",
   "sumber": "yahoo BZ=F",
   "tab": "Minyak Brent",
   "terakhir": "2026-12-30"
  },
  "BUNGKIL": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
-  "nilai": 341.1,
+  "nilai": 341.4,
   "sejak": "2000-05-15",
   "sumber": "yahoo ZM=F",
   "tab": "Bungkil kedelai",
   "terakhir": "2026-12-30"
  },
  "CPO": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 4761.0,
   "sejak": "2006-08-10",
@@ -36,7 +36,7 @@
   "terakhir": "2026-12-29"
  },
  "EKSPOR_BATUBARA": {
-  "dicek": "2026-12-30 01:54 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 30446.9,
   "sejak": "2022-01",
@@ -45,70 +45,70 @@
   "terakhir": "2026-10"
  },
  "EMAS": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
-  "nilai": 3559.3999,
+  "nilai": 3563.7,
   "sejak": "2000-08-30",
   "sumber": "yahoo GC=F",
   "tab": "Emas",
   "terakhir": "2026-12-30"
  },
  "GANDUM": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
-  "nilai": 547.75,
+  "nilai": 548.5,
   "sejak": "2000-07-17",
   "sumber": "yahoo ZW=F",
   "tab": "Gandum",
   "terakhir": "2026-12-30"
  },
  "HBA": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 126.81,
-  "sejak": "2026-03 P1",
+  "sejak": "2025-09 P1",
   "sumber": "Kepmen ESDM (OCR)",
   "tab": "HBA & HMA",
   "terakhir": "2026-10 P2"
  },
  "HBA_I": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 93.62,
-  "sejak": "2026-03 P1",
+  "sejak": "2025-09 P1",
   "sumber": "Kepmen ESDM (OCR)",
   "tab": "HBA & HMA",
   "terakhir": "2026-10 P2"
  },
  "HBA_II": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
-  "nilai": 70.02,
-  "sejak": "2026-03 P1",
-  "sumber": "Kepmen ESDM (OCR)",
-  "tab": "HBA & HMA",
-  "terakhir": "2026-12 P1"
- },
- "HBA_III": {
-  "dicek": "2026-12-30 09:18 WIB",
-  "format": 2,
-  "nilai": 49.93,
-  "sejak": "2026-03 P1",
+  "nilai": 66.1,
+  "sejak": "2025-09 P1",
   "sumber": "Kepmen ESDM (OCR)",
   "tab": "HBA & HMA",
   "terakhir": "2026-10 P2"
  },
+ "HBA_III": {
+  "dicek": "2026-12-30 09:37 WIB",
+  "format": 2,
+  "nilai": 50.05,
+  "sejak": "2025-09 P1",
+  "sumber": "Kepmen ESDM (OCR)",
+  "tab": "HBA & HMA",
+  "terakhir": "2026-11 P2"
+ },
  "HMA_NIKEL": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 15427.0,
-  "sejak": "2026-03 P1",
+  "sejak": "2025-09 P1",
   "sumber": "Kepmen ESDM (OCR)",
   "tab": "HBA & HMA",
   "terakhir": "2026-12 P2"
  },
  "HRC": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 1492.0,
   "sejak": "2008-10-20",
@@ -117,7 +117,7 @@
   "terakhir": "2026-12-29"
  },
  "ICP": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 95.11,
   "sejak": "2019-01",
@@ -126,7 +126,7 @@
   "terakhir": "2026-11"
  },
  "JKM": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 20.455,
   "sejak": "2014-07-28",
@@ -135,7 +135,7 @@
   "terakhir": "2026-12-28"
  },
  "KAKAO": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 5526.0,
   "sejak": "2007-02-15",
@@ -144,7 +144,7 @@
   "terakhir": "2026-12-29"
  },
  "KOKAS": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 255.5,
   "sejak": "2015-02-12",
@@ -153,7 +153,7 @@
   "terakhir": "2026-12-28"
  },
  "KONSUMSI_RT": {
-  "dicek": "2026-12-30 01:54 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 5.04,
   "sejak": "2010-Q1",
@@ -162,7 +162,7 @@
   "terakhir": "2026-Q3"
  },
  "KOPI": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 282.05,
   "sejak": "2000-01-03",
@@ -198,7 +198,7 @@
   "terakhir": "2026-11"
  },
  "NEWC": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 154.0,
   "sejak": "2008-12-05",
@@ -207,7 +207,7 @@
   "terakhir": "2026-12-29"
  },
  "NIKEL": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 14625.0,
   "sejak": "2008-01-02",
@@ -216,7 +216,7 @@
   "terakhir": "2026-12-29"
  },
  "SBN10": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 8.131,
   "sejak": "2006-09-20",
@@ -225,16 +225,16 @@
   "terakhir": "2026-12-29"
  },
  "SUSU": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
-  "nilai": 3810.0,
+  "nilai": 3820.0,
   "sejak": "2010-10-07",
   "sumber": "tv NZX:WMP1!",
   "tab": "Susu bubuk WMP",
   "terakhir": "2026-12-29"
  },
  "TEMBAGA": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 11926.0,
   "sejak": "2008-01-02",
@@ -243,7 +243,7 @@
   "terakhir": "2026-12-29"
  },
  "TIMAH": {
-  "dicek": "2026-12-30 09:18 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 40050.0,
   "sejak": "2008-01-02",
@@ -252,7 +252,7 @@
   "terakhir": "2026-12-29"
  },
  "TK_FORMAL": {
-  "dicek": "2026-12-30 01:54 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 61840545,
   "sejak": "2020-02",
@@ -261,7 +261,7 @@
   "terakhir": "2025-08"
  },
  "TK_FORMAL_PERSEN": {
-  "dicek": "2026-12-30 01:54 WIB",
+  "dicek": "2026-12-30 09:37 WIB",
   "format": 2,
   "nilai": 42.2,
   "sejak": "2020-02",
@@ -334,18 +334,20 @@
    "periode": "2025-07 P1"
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026abskesdm102k.pdf": {
-   "catatan": "",
-   "coba": 0,
+   "catatan": "abstrak tanpa lampiran",
+   "coba": 1,
    "nilai": {},
    "nomor": "338.K/MB.01/MEM.B/2025",
-   "periode": "2025-10 P2"
+   "periode": "2025-10 P2",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026abskesdm124k.pdf": {
-   "catatan": "",
-   "coba": 0,
+   "catatan": "abstrak tanpa lampiran",
+   "coba": 1,
    "nilai": {},
    "nomor": "365.K/MB.01/MEM.B/2025",
-   "periode": "2025-11 P2"
+   "periode": "2025-11 P2",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026abskesdm12k.pdf": {
    "catatan": "",
@@ -355,81 +357,95 @@
    "periode": "2025-07 P2"
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026abskesdm135k.pdf": {
-   "catatan": "",
-   "coba": 0,
+   "catatan": "abstrak tanpa lampiran",
+   "coba": 1,
    "nilai": {},
    "nomor": "420.K/MB.01/MEM.B/2025",
-   "periode": "2025-12 P2"
+   "periode": "2025-12 P2",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026abskesdm145k.pdf": {
-   "catatan": "",
-   "coba": 0,
+   "catatan": "abstrak tanpa lampiran",
+   "coba": 1,
    "nilai": {},
    "nomor": "12.K/MB.01/MEM.B/2026",
-   "periode": "2026-01 P2"
+   "periode": "2026-01 P2",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026abskesdm179k.pdf": {
-   "catatan": "",
-   "coba": 0,
+   "catatan": "abstrak tanpa lampiran",
+   "coba": 1,
    "nilai": {},
    "nomor": "97.K/MB.01/MEM.B/2026",
-   "periode": "2026-02 P2"
+   "periode": "2026-02 P2",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026abskesdm204k.pdf": {
    "catatan": "abstrak tanpa lampiran",
-   "coba": 1,
+   "coba": 0,
    "nilai": {},
    "nomor": "124.K/MB.01/MEM.B/2026",
    "periode": "2026-03 P2"
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026abskesdm47k.pdf": {
-   "catatan": "",
-   "coba": 0,
+   "catatan": "abstrak tanpa lampiran",
+   "coba": 1,
    "nilai": {},
    "nomor": "271.K/MB.01/MEM.B/2025",
-   "periode": "2025-08 P2"
+   "periode": "2025-08 P2",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026abskesdm97k.pdf": {
-   "catatan": "",
-   "coba": 0,
+   "catatan": "abstrak tanpa lampiran",
+   "coba": 1,
    "nilai": {},
    "nomor": "307.K/MB.01/MEM.B/2025",
-   "periode": "2025-09 P2"
+   "periode": "2025-09 P2",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026abskmesdm227k.pdf": {
    "catatan": "abstrak tanpa lampiran",
-   "coba": 1,
+   "coba": 0,
    "nilai": {},
    "nomor": "145.K/MB.01/MEM.B/2026",
    "periode": "2026-04 P2"
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026abskmesdm253k.pdf": {
    "catatan": "abstrak tanpa lampiran",
-   "coba": 1,
+   "coba": 0,
    "nilai": {},
    "nomor": "204.K/MB.01/MEM.B/2026",
    "periode": "2026-05 P2"
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026abskmesdm274k.pdf": {
    "catatan": "abstrak tanpa lampiran",
-   "coba": 1,
+   "coba": 0,
    "nilai": {},
    "nomor": "253.K/MB.01/MEM.B/2026",
    "periode": "2026-06 P2"
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm102k.pdf": {
    "catatan": "",
-   "coba": 0,
-   "nilai": {},
+   "coba": 1,
+   "nilai": {
+    "HBA_II": 47.64,
+    "HBA_III": 34.25,
+    "HMA_NIKEL": 17103.67
+   },
    "nomor": "348.K/MB.01/MEM.B/2025",
-   "periode": "2025-11 P1"
+   "periode": "2025-11 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm124k.pdf": {
    "catatan": "",
-   "coba": 0,
-   "nilai": {},
+   "coba": 1,
+   "nilai": {
+    "HBA_III": 34.25,
+    "HMA_NIKEL": 17329.23
+   },
    "nomor": "388.K/MB.01/MEM.B/2025",
-   "periode": "2025-12 P1"
+   "periode": "2025-12 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm12k.pdf": {
    "catatan": "",
@@ -440,21 +456,31 @@
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm135k.pdf": {
    "catatan": "",
-   "coba": 0,
-   "nilai": {},
+   "coba": 1,
+   "nilai": {
+    "HBA_III": 35.23,
+    "HMA_NIKEL": 17092.67
+   },
    "nomor": "458.K/MB.01/MEM.B/2025",
-   "periode": "2026-01 P1"
+   "periode": "2026-01 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm145k.pdf": {
    "catatan": "",
-   "coba": 0,
-   "nilai": {},
+   "coba": 1,
+   "nilai": {
+    "HBA": 103.43,
+    "HBA_II": 52.84,
+    "HBA_III": 38.3,
+    "HMA_NIKEL": 16933.57
+   },
    "nomor": "47.K/MB.01/MEM.B/2026",
-   "periode": "2026-02 P1"
+   "periode": "2026-02 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm179k.pdf": {
    "catatan": "",
-   "coba": 1,
+   "coba": 0,
    "nilai": {
     "HBA": 106.57,
     "HBA_I": 79.98,
@@ -467,7 +493,7 @@
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm204k.pdf": {
    "catatan": "",
-   "coba": 1,
+   "coba": 0,
    "nilai": {
     "HBA": 116.32,
     "HBA_I": 80.34,
@@ -485,7 +511,8 @@
     "HMA_NIKEL": 18799.29
    },
    "nomor": "179.K/MB.01/MEM.B/2026",
-   "periode": "2026-05 P1"
+   "periode": "2026-05 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm253k.pdf": {
    "catatan": "",
@@ -494,7 +521,8 @@
     "HMA_NIKEL": 18642.33
    },
    "nomor": "227.K/MB.01/MEM.B/2026",
-   "periode": "2026-06 P1"
+   "periode": "2026-06 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm274k.pdf": {
    "catatan": "",
@@ -503,7 +531,8 @@
     "HMA_NIKEL": 17593.33
    },
    "nomor": "274.K/MB.01/MEM.B/2026",
-   "periode": "2026-07 P1"
+   "periode": "2026-07 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm285k.pdf": {
    "catatan": "",
@@ -512,7 +541,8 @@
     "HMA_NIKEL": 16533.67
    },
    "nomor": "285.K/MB.01/MEM.B/2026",
-   "periode": "2026-07 P2"
+   "periode": "2026-07 P2",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm312k.pdf": {
    "catatan": "",
@@ -523,11 +553,12 @@
     "HMA_NIKEL": 16646.0
    },
    "nomor": "312.K/MB.01/MEM.B/2026",
-   "periode": "2026-08 P1"
+   "periode": "2026-08 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm336k.pdf": {
    "catatan": "",
-   "coba": 1,
+   "coba": 0,
    "nilai": {
     "HBA": 124.06,
     "HBA_I": 96.92,
@@ -542,35 +573,37 @@
    "catatan": "",
    "coba": 1,
    "nilai": {
-    "HBA_I": 95.05,
     "HBA_III": 44.15,
     "HMA_NIKEL": 16733.33
    },
    "nomor": "348.K/MB.01/MEM.B/2026",
-   "periode": "2026-09 P1"
+   "periode": "2026-09 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm364k.pdf": {
    "catatan": "angka tidak terbaca OCR",
    "coba": 1,
    "nilai": {},
    "nomor": "364.K/MB.01/MEM.B/2026",
-   "periode": "2026-09 P2"
+   "periode": "2026-09 P2",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm384k.pdf": {
    "catatan": "",
    "coba": 1,
    "nilai": {
     "HBA": 122.52,
-    "HBA_I": 90.6,
     "HBA_II": 63.45,
-    "HBA_III": 43.84
+    "HBA_III": 43.84,
+    "HMA_NIKEL": 16322.67
    },
    "nomor": "384.K/MB.01/MEM.B/2026",
-   "periode": "2026-10 P1"
+   "periode": "2026-10 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm401k.pdf": {
    "catatan": "",
-   "coba": 1,
+   "coba": 0,
    "nilai": {
     "HBA": 126.81,
     "HBA_I": 93.62,
@@ -588,33 +621,43 @@
     "HMA_NIKEL": 15478.67
    },
    "nomor": "409.K/MB.01/MEM.B/2026",
-   "periode": "2026-11 P1"
+   "periode": "2026-11 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm436k.pdf": {
    "catatan": "",
    "coba": 1,
    "nilai": {
+    "HBA_III": 50.05,
     "HMA_NIKEL": 15596.88
    },
    "nomor": "436.K/MB.01/MEM.B/2026",
-   "periode": "2026-11 P2"
+   "periode": "2026-11 P2",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm459k.pdf": {
    "catatan": "",
    "coba": 1,
    "nilai": {
-    "HBA_II": 70.02,
     "HMA_NIKEL": 15711.0
    },
    "nomor": "459.K/MB.01/MEM.B/2026",
-   "periode": "2026-12 P1"
+   "periode": "2026-12 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm47k.pdf": {
    "catatan": "",
-   "coba": 0,
-   "nilai": {},
+   "coba": 1,
+   "nilai": {
+    "HBA": 106.11,
+    "HBA_I": 73.96,
+    "HBA_II": 48.21,
+    "HBA_III": 35.83,
+    "HMA_NIKEL": 17774.0
+   },
    "nomor": "299.K/MB.01/MEM.B/2025",
-   "periode": "2025-09 P1"
+   "periode": "2025-09 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm481k.pdf": {
    "catatan": "",
@@ -623,14 +666,18 @@
     "HMA_NIKEL": 15427.0
    },
    "nomor": "481.K/MB.01/MEM.B/2026",
-   "periode": "2026-12 P2"
+   "periode": "2026-12 P2",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=2026kmesdm97k.pdf": {
    "catatan": "",
-   "coba": 0,
-   "nilai": {},
+   "coba": 1,
+   "nilai": {
+    "HMA_NIKEL": 17670.31
+   },
    "nomor": "326.K/MB.01/MEM.B/2025",
-   "periode": "2025-10 P1"
+   "periode": "2025-10 P1",
+   "versi": 2
   },
   "https://jdih.esdm.go.id/dokumen/download?id=264.K.MB.01.MEM.B.2022+HBA-HMA+November+2022+Salinan.pdf": {
    "catatan": "",
