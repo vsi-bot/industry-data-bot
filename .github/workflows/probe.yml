@@ -1,0 +1,22 @@
+name: uji sumber baru (sementara)
+on:
+  push:
+    branches: [uji-sumber-baru]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests websocket-client
+      - run: |
+          python - <<'PY'
+          import ojk, bulanan
+          for m in (ojk, bulanan):
+              h = m.ambil()
+              print("UJI galat", m.GALAT, "catatan", m.CATATAN)
+              for tab, isi in m.TAB:
+                  for k, j in isi:
+                      d = h[k][2]; p = sorted(d)
+                      print("UJI", tab, "|", k, "|", len(p), [(x, d[x]) for x in p[:2] + p[-14:]] if p else "KOSONG")
+          PY
