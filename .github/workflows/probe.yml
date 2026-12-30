@@ -5,9 +5,12 @@ on:
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        th: [2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012]
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests websocket-client openpyxl && python tools/spi_arsip.py
-        env:
-          BPS_API_KEY: ${{ secrets.BPS_API_KEY }}
+      - run: pip install -q requests python-calamine && python tools/spi_arsip.py ${{ matrix.th }}
