@@ -1,0 +1,62 @@
+"""Sekali pakai: baca arsip Excel Statistik Perbankan Indonesia (edisi Desember) dari portal OJK
+untuk riwayat sebelum portal data (Jan 2023). Hasil dicetak sebagai JSON, disimpan di data/spi_arsip.json. Satuan Rp miliar."""
+import io, json, re, sys
+import openpyxl, requests
+
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"}
+B = "https://data.ojk.go.id/SJKPublic"
+BLN = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "mei": 5, "may": 5, "jun": 6, "jul": 7, "agt": 8, "agu": 8, "ags": 8, "aug": 8,
+       "sep": 9, "okt": 10, "oct": 10, "nov": 11, "des": 12, "dec": 12}
+
+
+def bulan(c):
+    return BLN.get(c.strip()[:3].lower()) if isinstance(c, str) and len(c.strip()) <= 10 else None
+
+
+def baris(ws):
+    """[(label, {bulan: nilai}, nomor tabel)]: hanya kolom Jan-Des yang berurutan (tahun edisi)."""
+    kol, tabel, out = {}, 0, []
+    for r in ws.iter_rows(max_col=30, values_only=True):
+        b = [(i, bulan(c)) for i, c in enumerate(r) if bulan(c)]
+        if len(b) >= 11:
+            awal = next((n for n, (i, m) in enumerate(b) if m == 1), None)
+            kol = {m: i for i, m in b[awal:awal + 12]} if awal is not None else {}
+            tabel += 1
+            continue
+        if not kol:
+            continue
+        label = " ".join(str(c) for c in r[:min(kol.values())] if isinstance(c, str)).strip()
+        v = {m: float(r[i]) for m, i in kol.items() if isinstance(r[i], (int, float))}
+        if label and v:
+            out.append((re.sub(r"\s+", " ", label), v, tabel))
+    return out
+
+
+def main():
+    S = requests.Session()
+    S.headers.update(UA)
+    idx = {}
+    for x in S.get(B + "/Master/SPISPS/GetGridData", timeout=60).json()["data"]:
+        if "PDF" not in x["DisplayLabelName"] and "Perbankan Indonesia" in x["DisplayLabelName"]:
+            idx.setdefault((x["PeriodeTahun"], x["PeriodeBulan"]), x["SpispsId"])
+    out = {}
+    for th in range(2012, 2025):
+        if (th, 12) not in idx:
+            print("ARSIP tidak ada", th); continue
+        c = S.get(f"{B}/Master/SPISPS/Download/{idx[(th, 12)]}", timeout=240).content
+        try:
+            wb = openpyxl.load_workbook(io.BytesIO(c), read_only=True, data_only=True)
+        except Exception as e:
+            print("ARSIP bukan xlsx", th, c[:4], str(e)[:60]); continue
+        print("ARSIP", th, len(wb.sheetnames), [n for n in wb.sheetnames if re.search(r"keg|kredit|umkm", n, re.I)])
+        for ws in wb:
+            if not re.search(r"^\s*(keg|kredit|umkm)", ws.title, re.I) or re.search(r"bpr", ws.title, re.I):
+                continue
+            for label, v, tb in baris(ws):
+                if tb <= 1 and re.search(r"dana pihak ketiga|npl|pihak ketiga|rumah tinggal|apartemen|umkm|total|jumlah", label, re.I) and len(v) >= 11:
+                    print("ARSIPROW", th, ws.title, "|", label[:70], "|", round(v.get(1, 0)), round(v.get(6, 0)), round(v.get(12, 0)))
+                    out.setdefault(str(th), []).append([ws.title, label[:90], v])
+    json.dump(out, open("/tmp/spi.json", "w"))
+
+
+main()

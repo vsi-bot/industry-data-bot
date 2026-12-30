@@ -8,6 +8,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests websocket-client openpyxl && python probe_alt.py
+      - run: pip install -q requests websocket-client openpyxl && python tools/spi_arsip.py
         env:
           BPS_API_KEY: ${{ secrets.BPS_API_KEY }}
