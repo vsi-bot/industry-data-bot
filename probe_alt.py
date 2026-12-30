@@ -28,11 +28,14 @@ def seri(m,cat,cube,meas,kol,where=""):
     for i in ([0,1,2,12] if len(ax[1])>20 else [0])+list(range(max(0,len(ax[1])-14),len(ax[1]))): P("   ",ax[1][i],[v.get(i*n+k) for k in range(n)])
 
 BU="PORTALSJKCUBE_BU"; SJ="PORTALSJKCUBE"
-seri(1458,BU,"BU_SukuBunga_KreditdanPembiayaan","Suku Bunga","[Jenis Penggunaan].[Jenis Penggunaan].MEMBERS",",[Mata Uang].[Mata Uang].&[001. Rupiah]")
-seri(441,SJ,"PP_PiutangPembiayaanNeto","Piutang Pembiayaan Neto","[Jenis Usaha].[Jenis Usaha].MEMBERS")
-seri(71,SJ,"PP_Piutang Pembiayaan","Piutang Pembiayaan","[Kategori Usaha Debitur].[Kategori Usaha Debitur].MEMBERS")
-seri(69,SJ,"PP_Kinerja Entitas","Rasio Keuangan","[Akun].[Akun].MEMBERS")
-seri(52,SJ,"Asuransi_Premi dan Klaim","Nilai Premi dan Klaim","[Akun].[Akun].MEMBERS",",[Jenis Usaha].[Jenis Usaha].&[Asuransi Umum]")
+
+def aman(*x):
+    try: seri(*x)
+    except Exception as e: P("X",x[2],x[4],repr(e)[:80])
+for k in ["[Jenis Usaha].[Jenis Usaha].MEMBERS","[Akun].[Akun].MEMBERS"]:
+    aman(52,SJ,"Asuransi_Premi dan Klaim","Nilai Premi dan Klaim",k)
+r=mdx(SJ,"SELECT {} ON COLUMNS, [Jenis Usaha].[Jenis Usaha].MEMBERS ON ROWS FROM [Asuransi_Premi dan Klaim]",B+"/Dataset/Dataset/Dataset/52"); P("KUNCI",re.findall(r"<UName>([^<]+)</UName>",r.text)[:8])
+aman(58,SJ,"Asuransi_Laporan Rasio Keuangan","Angka Rata-Rata Rasio","[Rasio].[Rasio].MEMBERS")
 import io, openpyxl
 g=S.get(B+"/Master/SPISPS/GetGridData",timeout=60).json()["data"]
 idx={(x["PeriodeTahun"],x["PeriodeBulan"]):x for x in g if "PDF" not in x["DisplayLabelName"]}
