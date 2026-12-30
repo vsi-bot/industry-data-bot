@@ -1,7 +1,7 @@
-"""Sekali pakai: baca arsip Excel Statistik Perbankan Indonesia (edisi Desember) dari portal OJK
-untuk riwayat sebelum portal data (Jan 2023). Hasil dicetak sebagai JSON, disimpan di data/spi_arsip.json. Satuan Rp miliar."""
-import io, json, re, time
-import sys
+"""Sekali pakai: baca arsip Excel Statistik Perbankan Indonesia (edisi Desember) dari portal OJK untuk riwayat
+sebelum portal data (Jan 2023). Jalankan: python tools/spi_arsip.py 2017. Satu edisi memuat 1-3 tahun data bulanan.
+Hasil dicetak sebagai JSON {seri: {periode: Rp miliar}}, lalu digabung ke data/spi_arsip.json."""
+import io, json, re, sys, time
 import python_calamine as cal, requests
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"}
@@ -11,62 +11,74 @@ BLN = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "mei": 5, "may": 5, "jun": 6, "ju
 
 
 def bulan(c):
-    return BLN.get(c.strip()[:3].lower()) if isinstance(c, str) and len(c.strip()) <= 10 else None
+    return BLN.get(c.strip()[:3].lower()) if isinstance(c, str) and len(c.strip()) <= 12 else None
 
 
-def baris(ws):
-    """[(label, {bulan: nilai}, nomor tabel)]: hanya kolom Jan-Des yang berurutan (tahun edisi)."""
-    kol, tabel, out = {}, 0, []
-    for r in ws.to_python(skip_empty_area=False)[:140]:
-        r = [None if c == "" else c for c in r[:32]]
+def tabel_pertama(ws, edisi):
+    """[(label, {periode: nilai})] dari tabel bulanan pertama; blok Jan-Des terakhir = tahun edisi."""
+    kol, out = None, []
+    for r in ws.to_python(skip_empty_area=False)[:160]:
         b = [(i, bulan(c)) for i, c in enumerate(r) if bulan(c)]
         if len(b) >= 11:
-            awal = next((n for n, (i, m) in enumerate(b) if m == 1), None)
-            kol = {m: i for i, m in b[awal:awal + 12]} if awal is not None else {}
-            tabel += 1
+            if kol:
+                break
+            m = [x for _, x in b]
+            blok = [n for n in range(len(b) - 11) if m[n:n + 12] == list(range(1, 13))]
+            kol = {i: f"{edisi - (len(blok) - 1 - k)}-{mm:02d}" for k, n in enumerate(blok) for i, mm in b[n:n + 12]}
             continue
         if not kol:
             continue
-        label = " ".join(str(c) for c in r[:min(kol.values())] if isinstance(c, str)).strip()
-        v = {m: float(r[i]) for m, i in kol.items() if isinstance(r[i], (int, float))}
+        label = re.sub(r"\s+", " ", " ".join(c for c in r[:min(kol)] if isinstance(c, str))).strip()
+        v = {p: round(float(r[i]), 1) for i, p in kol.items() if i < len(r) and isinstance(r[i], (int, float)) and r[i]}
         if label and v:
-            out.append((re.sub(r"\s+", " ", label), v, tabel))
+            out.append((label, v))
     return out
 
 
+def pertama(t, pola, mulai=0):
+    return next((n for n in range(mulai, len(t)) if re.search(pola, t[n][0], re.I)), None)
+
+
 def main():
+    th = int(sys.argv[1])
     S = requests.Session()
     S.headers.update(UA)
-    idx = {}
-    for x in S.get(B + "/Master/SPISPS/GetGridData", timeout=60).json()["data"]:
-        if "PDF" not in x["DisplayLabelName"] and "Perbankan Indonesia" in x["DisplayLabelName"]:
-            idx.setdefault((x["PeriodeTahun"], x["PeriodeBulan"]), x["SpispsId"])
-    out = {}
-    for th in [int(sys.argv[1])]:
-        if (th, 12) not in idx:
-            print("ARSIP tidak ada", th); continue
-        t0, c = time.time(), b""
-        print("ARSIP unduh", th, flush=True)
-        with S.get(f"{B}/Master/SPISPS/Download/{idx[(th, 12)]}", timeout=60, stream=True) as r:
-            for bag in r.iter_content(65536):
-                c += bag
-                if time.time() - t0 > 480:
-                    break
-        print("ARSIP", th, len(c), round(time.time() - t0), "dtk", r.headers.get("content-disposition", "")[-40:], flush=True)
-        try:
-            wb = cal.CalamineWorkbook.from_filelike(io.BytesIO(c))
-        except Exception as e:
-            print("ARSIP bukan xlsx", th, c[:4], str(e)[:60]); continue
-        print("ARSIP", th, len(wb.sheet_names), [n for n in wb.sheet_names if re.search(r"keg|kredit|umkm", n, re.I)], flush=True)
-        for judul in wb.sheet_names:
-            if not re.search(r"keg|kredit|umkm|jp|kinerja", judul, re.I) or re.search(r"bpr|lok|dati", judul, re.I):
-                continue
-            ws = wb.get_sheet_by_name(judul)
-            for label, v, tb in baris(ws):
-                if tb <= 1 and re.search(r"dana pihak ketiga|npl|pihak ketiga|rumah tinggal|apartemen|umkm|total|jumlah", label, re.I) and len(v) >= 11:
-                    print("ARSIPROW", th, judul, "|", label[:70], "|", round(v.get(1, 0)), round(v.get(6, 0)), round(v.get(12, 0)), flush=True)
-                    out.setdefault(str(th), []).append([judul, label[:90], v])
-    json.dump(out, open("/tmp/spi.json", "w"))
+    i = next(x["SpispsId"] for x in S.get(B + "/Master/SPISPS/GetGridData", timeout=60).json()["data"]
+             if (x["PeriodeTahun"], x["PeriodeBulan"]) == (th, 12) and "PDF" not in x["DisplayLabelName"])
+    t0, c = time.time(), b""
+    with S.get(f"{B}/Master/SPISPS/Download/{i}", timeout=90, stream=True) as r:
+        for bag in r.iter_content(65536):
+            c += bag
+    print("ARSIP", th, len(c), "byte", round(time.time() - t0), "dtk", flush=True)
+    wb, out = cal.CalamineWorkbook.from_filelike(io.BytesIO(c)), {}
+
+    def simpan(kode, v, asal):
+        if v and kode not in out:
+            out[kode] = v
+            k = sorted(v)
+            print("ARSIP", th, kode, asal, len(k), [(p, v[p]) for p in k if p.endswith("-12")], flush=True)
+
+    # sheet "a" (semua bank per kelompok) lebih dulu, baru versi KBMI/BUKU
+    for nama in sorted(wb.sheet_names, key=lambda n: bool(re.search("kbmi|buku", n, re.I))):
+        if re.search(r"bpr|lok|dati|umum|umkm|penerus|gol", nama, re.I):
+            continue
+        if re.search(r"keg\.?\s*usaha", nama, re.I):
+            t = tabel_pertama(wb.get_sheet_by_name(nama), th)
+            n = pertama(t, r"dana pihak ketiga")
+            simpan("DPK", t[n][1] if n is not None else None, nama)
+        elif re.search(r"kredit jp", nama, re.I):
+            t = tabel_pertama(wb.get_sheet_by_name(nama), th)
+            n = pertama(t, r"^total kredit")
+            if n is not None:
+                simpan("KREDIT", t[n][1], nama)
+                m = pertama(t, r"npl", n)
+                simpan("NPL_NOM", t[m][1] if m is not None and m - n <= 2 else None, nama)
+        elif re.search(r"kredit lu", nama, re.I):
+            t = tabel_pertama(wb.get_sheet_by_name(nama), th)
+            a, b = pertama(t, r"rumah tinggal"), pertama(t, r"flat|apartemen")
+            if a is not None and b is not None:
+                simpan("KPR", {p: round(x + t[b][1].get(p, 0), 1) for p, x in t[a][1].items()}, nama)
+    print("HASIL|" + json.dumps(out), flush=True)
 
 
 main()
