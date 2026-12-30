@@ -16,7 +16,7 @@ def bulan(c):
 def baris(ws):
     """[(label, {bulan: nilai}, nomor tabel)]: hanya kolom Jan-Des yang berurutan (tahun edisi)."""
     kol, tabel, out = {}, 0, []
-    for r in ws.iter_rows(max_col=30, values_only=True):
+    for r in ws.iter_rows(max_row=130, max_col=30, values_only=True):
         b = [(i, bulan(c)) for i, c in enumerate(r) if bulan(c)]
         if len(b) >= 11:
             awal = next((n for n, (i, m) in enumerate(b) if m == 1), None)
@@ -48,13 +48,13 @@ def main():
             wb = openpyxl.load_workbook(io.BytesIO(c), read_only=True, data_only=True)
         except Exception as e:
             print("ARSIP bukan xlsx", th, c[:4], str(e)[:60]); continue
-        print("ARSIP", th, len(wb.sheetnames), [n for n in wb.sheetnames if re.search(r"keg|kredit|umkm", n, re.I)])
+        print("ARSIP", th, len(wb.sheetnames), [n for n in wb.sheetnames if re.search(r"keg|kredit|umkm", n, re.I)], flush=True)
         for ws in wb:
-            if not re.search(r"^\s*(keg|kredit|umkm)", ws.title, re.I) or re.search(r"bpr", ws.title, re.I):
+            if not re.search(r"^\s*(keg|kredit (jp|lu|jenis))", ws.title, re.I) or re.search(r"bpr|lok|dati", ws.title, re.I):
                 continue
             for label, v, tb in baris(ws):
                 if tb <= 1 and re.search(r"dana pihak ketiga|npl|pihak ketiga|rumah tinggal|apartemen|umkm|total|jumlah", label, re.I) and len(v) >= 11:
-                    print("ARSIPROW", th, ws.title, "|", label[:70], "|", round(v.get(1, 0)), round(v.get(6, 0)), round(v.get(12, 0)))
+                    print("ARSIPROW", th, ws.title, "|", label[:70], "|", round(v.get(1, 0)), round(v.get(6, 0)), round(v.get(12, 0)), flush=True)
                     out.setdefault(str(th), []).append([ws.title, label[:90], v])
     json.dump(out, open("/tmp/spi.json", "w"))
 
