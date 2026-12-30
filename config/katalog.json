@@ -135,9 +135,9 @@
   "sumber_katalog": "Kementerian ESDM",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 11,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Situs minerba.esdm.go.id sedang perbaikan (dicek 29 Des 2026); Kepmen harga acuan baru tercatat di tab Regulasi (otomatis)"
+  "status": "Aktif",
+  "kode": "HBA,HBA_I,HBA_II,HBA_III",
+  "catatan": "Dibaca OCR dari lampiran Kepmen harga acuan di JDIH ESDM (minerba.esdm.go.id sedang perbaikan); dua periode per bulan sejak 2025"
  },
  {
   "indikator": "Indeks Penjualan Riil (ritel)",
@@ -275,9 +275,9 @@
   "sumber_katalog": "Kementerian ESDM",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 7,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Situs minerba.esdm.go.id sedang perbaikan (dicek 29 Des 2026); Kepmen harga acuan baru tercatat di tab Regulasi (otomatis)"
+  "status": "Aktif",
+  "kode": "HMA_NIKEL",
+  "catatan": "HMA nikel (dasar perhitungan HPM) dari Kepmen harga acuan; HPM per kadar bijih dihitung dengan formula, tidak dipublikasikan sebagai satu angka"
  },
  {
   "indikator": "Kebijakan EBT & kapasitas panas bumi/air",

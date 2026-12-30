@@ -9,7 +9,7 @@ Tanpa URL/TOKEN bot berjalan kering: data diambil dan diringkas di log, tidak ad
 import datetime as dt, json, os, sys, time
 import requests
 from sumber import AMBIL
-import bps, aisi, icp, regulasi
+import bps, aisi, icp, regulasi, hba
 
 WIB = dt.timezone(dt.timedelta(hours=7))
 URL = os.getenv("INDUSTRI_SHEETS_URL", "").strip()
@@ -150,6 +150,33 @@ def main():
         except Exception as e:
             gagal["ICP"] = f"{type(e).__name__}: {str(e)[:120]}"
             print("[GAGAL] ICP:", e)
+
+    # 3b. HBA & HMA nikel dari Kepmen harga acuan (OCR), hanya dokumen yang belum terbaca
+    urutan.append(hba.TAB)
+    for k, _ in hba.KOLOM:
+        tab_kode[k] = hba.TAB
+    if not HANYA:
+        try:
+            cache, gal = hba.ambil(st.get("_hba", {}))
+            for per, al in gal.items():
+                print(f"[HBA] {per}: {al}")
+            rows = hba.baris(cache, stamp)
+            if rows:
+                print(f"[DATA] HBA & HMA via Kepmen ESDM: {rows[0][0]} s.d. {rows[-1][0]} ({len(rows)} periode), terakhir HBA {rows[-1][1]}, nikel {rows[-1][5]}")
+                if tulis_tab(hba.TAB, ["Periode"] + [j for _, j in hba.KOLOM] + ["Sumber", "Link", "Diperbarui"], rows, True):
+                    st["_hba"] = cache
+                    for i, (k, _) in enumerate(hba.KOLOM, 1):
+                        ada = [r for r in rows if r[i] != ""]
+                        if ada:
+                            st[k] = {"format": FORMAT, "tab": hba.TAB, "sumber": "Kepmen ESDM (OCR)", "sejak": ada[0][0], "terakhir": ada[-1][0], "nilai": ada[-1][i], "dicek": stamp}
+                    simpan()
+            else:
+                st["_hba"] = cache
+                simpan()
+                gagal["HBA"] = "belum ada angka yang terbaca dari Kepmen"
+        except Exception as e:
+            gagal["HBA"] = gagal["HMA_NIKEL"] = f"{type(e).__name__}: {str(e)[:120]}"
+            print("[GAGAL] HBA:", e)
 
     # 4. Regulasi dari JDIH: hanya peraturan yang belum pernah dicatat
     urutan.append(regulasi.TAB)
