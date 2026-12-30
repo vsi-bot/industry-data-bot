@@ -85,9 +85,9 @@
   "sumber_katalog": "BI (SHPR) / emiten",
   "frekuensi": "Kuartalan",
   "jumlah_emiten": 19,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Situs BI menolak server GitHub; marketing sales hanya dari laporan emiten"
+  "status": "Aktif",
+  "kode": "PROPERTI_YOY,PROPERTI",
+  "catatan": "Indeks harga properti residensial kuartalan (survei BI, lewat TradingView). Marketing sales tetap dari laporan emiten"
  },
  {
   "indikator": "Pertumbuhan kredit perbankan",
@@ -105,9 +105,9 @@
   "sumber_katalog": "OJK (SPI)",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 13,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Halaman SPI OJK berhenti diperbarui sejak Juni 2025; situs BI menolak server GitHub"
+  "status": "Aktif",
+  "kode": "DPK,DPK_YOY",
+  "catatan": "Portal data.ojk.go.id, bulanan; sebelum 2023 dari arsip Statistik Perbankan Indonesia"
  },
  {
   "indikator": "NPL industri perbankan",
@@ -115,9 +115,9 @@
   "sumber_katalog": "OJK (SPI)",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 13,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Halaman SPI OJK berhenti diperbarui sejak Juni 2025"
+  "status": "Aktif",
+  "kode": "NPL,NPL_NOM,KREDIT,KREDIT_YOY",
+  "catatan": "Portal data.ojk.go.id, bulanan; NPL dihitung dari kredit kurang lancar, diragukan, dan macet"
  },
  {
   "indikator": "Produksi batu bara nasional",
@@ -127,7 +127,7 @@
   "jumlah_emiten": 13,
   "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "MODI ESDM dipindah ke MinerbaOne yang butuh login"
+  "catatan": "MODI ESDM dipindah ke MinerbaOne yang butuh login; sementara pakai tab Ekspor batu bara (BPS)"
  },
  {
   "indikator": "Harga Batubara Acuan (HBA)",
@@ -155,9 +155,9 @@
   "sumber_katalog": "OJK / BI",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 10,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Halaman SPI OJK berhenti diperbarui sejak Juni 2025; suku bunga KPR di situs BI tidak terjangkau"
+  "status": "Aktif",
+  "kode": "KPR,KPR_YOY,KPR_NPL,KPR_BUNGA",
+  "catatan": "Portal data.ojk.go.id, bulanan; kredit pemilikan rumah tinggal dan apartemen"
  },
  {
   "indikator": "Harga emas",
@@ -225,9 +225,9 @@
   "sumber_katalog": "Emiten / BPS",
   "frekuensi": "Kuartalan",
   "jumlah_emiten": 8,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Tidak ada data agregat gratis; hanya dari laporan emiten"
+  "status": "Aktif",
+  "kode": "PDB_KONSTRUKSI,PDB_KONSTRUKSI_YOY",
+  "catatan": "Proksi: PDB sektor konstruksi kuartalan (TradingView). Nilai kontrak baru hanya ada di laporan emiten"
  },
  {
   "indikator": "Belanja kesehatan & kunjungan pasien",
@@ -255,9 +255,9 @@
   "sumber_katalog": "Gaikindo",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 7,
-  "status": "Database ekonomi",
-  "kode": "",
-  "catatan": "Situs Gaikindo hanya infografis; Car Sales YoY Indonesia tercatat di database ekonomi (TradingView)"
+  "status": "Aktif",
+  "kode": "MOBIL,MOBIL_YOY",
+  "catatan": "Unit bulanan dari TradingView (Indonesia Car Registrations); situs Gaikindo hanya infografis"
  },
  {
   "indikator": "Harga NPI / nikel matte / MHP",
@@ -325,9 +325,9 @@
   "sumber_katalog": "GAPKI / BMKG",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 6,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Data TBS GAPKI tidak terbit berkala; indeks El Niño (NOAA) bisa jadi proksi nanti"
+  "status": "Aktif",
+  "kode": "ONI",
+  "catatan": "Proksi cuaca: indeks El Niño NOAA, rata-rata 3 bulan (di atas 0,5 = El Niño). Produksi TBS tidak terbit berkala"
  },
  {
   "indikator": "Pungutan ekspor & bea keluar CPO",
@@ -375,9 +375,9 @@
   "sumber_katalog": "SKK Migas",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 5,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Situs SKK Migas diblokir Cloudflare untuk server GitHub"
+  "status": "Aktif",
+  "kode": "MINYAK,MINYAK_YOY",
+  "catatan": "Proksi: produksi minyak mentah bulanan (TradingView), tanpa gas. Situs SKK Migas menolak server GitHub"
  },
  {
   "indikator": "Penetrasi internet tetap (fixed broadband)",
@@ -405,9 +405,9 @@
   "sumber_katalog": "HKI / BKPM",
   "frekuensi": "Kuartalan",
   "jumlah_emiten": 4,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Rilis berbentuk PDF/berita, tidak terstruktur"
+  "status": "Aktif",
+  "kode": "PMA,PMA_YOY",
+  "catatan": "Realisasi PMA kuartalan lewat TradingView. Penjualan lahan tetap dari laporan emiten"
  },
  {
   "indikator": "Pelanggan, ARPU & trafik data seluler",
@@ -425,9 +425,9 @@
   "sumber_katalog": "OJK",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 3,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "OJK memindahkan publikasi statistik lembaga pembiayaan setelah Desember 2025; lokasi baru belum ditemukan"
+  "status": "Aktif",
+  "kode": "MULTIFINANCE,MULTIFINANCE_YOY,MULTIFINANCE_NPF",
+  "catatan": "Portal data.ojk.go.id, bulanan"
  },
  {
   "indikator": "Harga batu bara metalurgi (kokas)",
@@ -495,9 +495,9 @@
   "sumber_katalog": "Platts",
   "frekuensi": "Harian",
   "jumlah_emiten": 3,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Sumber berbayar (Platts)"
+  "status": "Aktif",
+  "kode": "NAFTA",
+  "catatan": "Nafta C&F Jepang dari futures NYMEX. Harga etilena dan polimer berbayar (Platts)"
  },
  {
   "indikator": "Pertumbuhan kredit UMKM",
@@ -505,9 +505,9 @@
   "sumber_katalog": "OJK / BI",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 2,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Halaman SPI OJK berhenti diperbarui sejak Juni 2025"
+  "status": "Aktif",
+  "kode": "UMKM,UMKM_YOY,UMKM_NPL",
+  "catatan": "Portal data.ojk.go.id, bulanan; usaha mikro, kecil, dan menengah"
  },
  {
   "indikator": "Harga aluminium LME",
@@ -555,9 +555,9 @@
   "sumber_katalog": "Bapanas",
   "frekuensi": "Mingguan",
   "jumlah_emiten": 2,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Panel harga Bapanas tidak terjangkau dari server GitHub"
+  "status": "Aktif",
+  "kode": "JAGUNG",
+  "catatan": "Proksi: futures jagung CBOT, bukan harga domestik. Panel harga Bapanas tidak terjangkau dari server GitHub"
  },
  {
   "indikator": "Harga bungkil kedelai",
@@ -615,9 +615,9 @@
   "sumber_katalog": "Drewry/SCFI / Pelindo",
   "frekuensi": "Mingguan",
   "jumlah_emiten": 2,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Drewry berbayar; SCFI akan dicoba di tahap 2"
+  "status": "Aktif",
+  "kode": "SCFI",
+  "catatan": "Indeks SCFI mingguan; riwayat dikumpulkan sejak Desember 2026 karena situsnya hanya menampilkan dua minggu terakhir"
  },
  {
   "indikator": "Harga pulp (BHKP) & kertas",
@@ -645,9 +645,9 @@
   "sumber_katalog": "OJK (SPS)",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 1,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Halaman SPS OJK tidak memuat tautan data"
+  "status": "Aktif",
+  "kode": "SYARIAH,SYARIAH_YOY,SYARIAH_NPF",
+  "catatan": "Portal data.ojk.go.id, bulanan; bank umum syariah dan unit usaha syariah"
  },
  {
   "indikator": "Premi asuransi umum industri",
@@ -655,9 +655,9 @@
   "sumber_katalog": "OJK / AAUI",
   "frekuensi": "Kuartalan",
   "jumlah_emiten": 1,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Statistik asuransi OJK berhenti diperbarui sejak Juli 2025"
+  "status": "Aktif",
+  "kode": "PREMI,PREMI_YOY",
+  "catatan": "Portal data.ojk.go.id, bulanan; angka kumulatif sejak awal tahun"
  },
  {
   "indikator": "Yield SBN 10 tahun",
@@ -785,9 +785,9 @@
   "sumber_katalog": "S&P Global",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 1,
-  "status": "Database ekonomi",
+  "status": "Tidak tersedia",
   "kode": "",
-  "catatan": "Masuk database ekonomi lewat kalender TradingView"
+  "catatan": "Tidak ada di database ekonomi dan tidak ada sumber gratis yang bisa dibaca bot; isi manual bulanan di tab Input Manual"
  },
  {
   "indikator": "Konsumsi keramik & harga gas industri",
@@ -815,9 +815,9 @@
   "sumber_katalog": "Platts / pasar",
   "frekuensi": "Bulanan",
   "jumlah_emiten": 1,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Sumber berbayar (Platts)"
+  "status": "Aktif",
+  "kode": "AMONIA,LPG",
+  "catatan": "Futures SGX (amonia) dan NYMEX (LPG propana Saudi Aramco)"
  },
  {
   "indikator": "Harga timah LME",
@@ -835,9 +835,9 @@
   "sumber_katalog": "Pasar",
   "frekuensi": "Mingguan",
   "jumlah_emiten": 1,
-  "status": "Tidak tersedia",
-  "kode": "",
-  "catatan": "Tidak ada sumber gratis (futures etanol Chicago kosong/tidak tersedia)"
+  "status": "Aktif",
+  "kode": "ETANOL",
+  "catatan": "Futures etanol Chicago (NYMEX)"
  },
  {
   "indikator": "Harga molase (tetes tebu)",

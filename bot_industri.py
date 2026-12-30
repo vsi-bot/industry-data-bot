@@ -9,7 +9,7 @@ Tanpa URL/TOKEN bot berjalan kering: data diambil dan diringkas di log, tidak ad
 import datetime as dt, json, os, sys, time
 import requests
 from sumber import AMBIL
-import bps, aisi, icp, regulasi, hba
+import bps, aisi, icp, regulasi, hba, ojk, bulanan
 
 WIB = dt.timezone(dt.timedelta(hours=7))
 URL = os.getenv("INDUSTRI_SHEETS_URL", "").strip()
@@ -95,8 +95,8 @@ def main():
         else:
             gagal[kode] = "data terambil tetapi gagal ditulis ke Sheet"
 
-    # 2. Data bulanan/kuartalan (BPS, AISI): kecil, dikirim utuh tiap run
-    for mod, label in ((bps, "BPS WebAPI"), (aisi, "AISI")):
+    # 2. Data bulanan/kuartalan (BPS, AISI, OJK, TradingView, NOAA, SCFI): kecil, dikirim utuh tiap run
+    for mod, label_mod in ((ojk, ojk.LABEL), (bulanan, bulanan.LABEL), (bps, "BPS WebAPI"), (aisi, "AISI")):
       for tab, isi in mod.TAB:
         urutan.append(tab)
         for kode, _ in isi:
@@ -104,15 +104,18 @@ def main():
       if mod.KEY and not HANYA:
         try:
             hasil = mod.ambil()
+            galat_mod = getattr(mod, "GALAT", {})
             for tab, isi in mod.TAB:
+                label = getattr(mod, "SUMBER", {}).get(tab, label_mod)
                 kodes = [k for k, _ in isi]
                 periode = sorted(set().union(*[hasil[k][2] for k in kodes]))
                 if not periode:
                     for k in kodes:
-                        gagal[k] = f"{label} tidak mengembalikan data"
+                        gagal[k] = galat_mod.get(k) or f"{label} tidak mengembalikan data"
+                    print(f"[GAGAL] {tab}: {gagal[kodes[0]]}")
                     continue
                 rows = [[p] + [hasil[k][2].get(p, "") for k in kodes] + [label, stamp] for p in periode]
-                print(f"[DATA] {tab} via {label}: {periode[0]} s.d. {periode[-1]} ({len(periode)} periode)")
+                print(f"[DATA] {tab} via {label}: {periode[0]} s.d. {periode[-1]} ({len(periode)} periode), terakhir {rows[-1][1:-2]}")
                 if tulis_tab(tab, ["Periode"] + [j for _, j in isi] + ["Sumber", "Diperbarui"], rows, True):
                     for k in kodes:
                         d = hasil[k][2]
@@ -126,8 +129,8 @@ def main():
         except Exception as e:
             for tab, isi in mod.TAB:
                 for k, _ in isi:
-                    gagal[k] = f"{label}: {type(e).__name__}: {str(e)[:120]}"
-            print(f"[GAGAL] {label}:", e)
+                    gagal[k] = f"{label_mod}: {type(e).__name__}: {str(e)[:120]}"
+            print(f"[GAGAL] {label_mod}:", e)
 
     # 3. ICP lewat OCR Kepmen ESDM (bulan yang sudah terbaca disimpan di state)
     urutan.append("ICP")
@@ -204,6 +207,9 @@ def main():
         sumber_dipakai = ", ".join(sorted({i["sumber"] for i in info}))
         sejak = min((i["sejak"] for i in info), default="")
         akhir = max((i["terakhir"] for i in info), default="")
+        for x in kodes:  # catatan dari pemeriksaan data, misalnya bulan yang angkanya janggal di sumber
+            for c in ojk.CATATAN.get(x, []):
+                catatan = (catatan + " | " if catatan else "") + c
         g = [x for x in kodes if x in gagal]
         if status == "Aktif" and g and len(g) == len(kodes) and not info:
             status = "Gagal"

@@ -214,5 +214,64 @@
    ]
   ],
   "tab": "Susu bubuk WMP"
+ },
+ "NAFTA": {
+  "nama": "Nafta C&F Jepang (futures)",
+  "satuan": "USD/ton",
+  "sumber": [
+   [
+    "tv",
+    "NYMEX:JA1!"
+   ]
+  ],
+  "tab": "Nafta"
+ },
+ "LPG": {
+  "nama": "LPG propana Saudi Aramco CP (futures)",
+  "satuan": "USD/ton",
+  "sumber": [
+   [
+    "tv",
+    "NYMEX:A9N1!"
+   ]
+  ],
+  "tab": "LPG propana"
+ },
+ "AMONIA": {
+  "nama": "Amonia CFR Asia Timur (futures)",
+  "satuan": "USD/ton",
+  "sumber": [
+   [
+    "tv",
+    "SGX:AMAF1!"
+   ]
+  ],
+  "tab": "Amonia"
+ },
+ "ETANOL": {
+  "nama": "Etanol Chicago (futures)",
+  "satuan": "USD/galon",
+  "sumber": [
+   [
+    "tv",
+    "NYMEX:CU1!"
+   ]
+  ],
+  "tab": "Etanol"
+ },
+ "JAGUNG": {
+  "nama": "Jagung CBOT (futures)",
+  "satuan": "sen USD/bushel",
+  "sumber": [
+   [
+    "yahoo",
+    "ZC=F"
+   ],
+   [
+    "tv",
+    "CBOT:ZC1!"
+   ]
+  ],
+  "tab": "Jagung CBOT"
  }
 }
